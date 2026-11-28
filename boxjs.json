@@ -19,6 +19,7 @@
         "fuba_cookie",
         "fuba_username",
         "fuba_domain",
+        "fuba_points",
         "fuba_last_sign_date",
         "fuba_continuous_days",
         "fuba_total_days"
@@ -32,10 +33,9 @@
           "options": [
             { "name": "wnflb2023.com", "val": "www.wnflb2023.com" },
             { "name": "wnflb00.com", "val": "www.wnflb00.com" },
-            { "name": "wnflb99.com", "val": "www.wnflb99.com" },
-            { "name": "wnflb77.com", "val": "www.wnflb77.com" }
+            { "name": "wnflb99.com", "val": "www.wnflb99.com" }
           ],
-          "desc": "选择福利吧访问域名，如果某个域名无法访问，请尝试其他域名"
+          "desc": "选择福利吧访问域名，如果当前域名无法访问，脚本会自动尝试切换"
         },
         {
           "id": "fuba_cookie",
@@ -53,6 +53,14 @@
           "type": "text",
           "placeholder": "通过圈X重写规则自动获取",
           "desc": "已配置自动获取，无需手动填写"
+        },
+        {
+          "id": "fuba_points",
+          "name": "当前积分",
+          "val": "",
+          "type": "text",
+          "placeholder": "自动记录",
+          "desc": "自动记录最新获取到的论坛积分"
         },
         {
           "id": "fuba_last_sign_date",
@@ -101,7 +109,7 @@
       ],
       "desc_html": [
         "<h3>福利吧自动签到脚本</h3>",
-        "<p>原版脚本，支持自动获取 Cookie 和用户名，请在 BoxJs 中填写域名、Cookie（可自动获取）、用户名（可自动获取）。</p>"
+        "<p>支持自动获取 Cookie 和用户名、多域名自动切换，请在 BoxJs 中查看或配置参数。</p>"
       ]
     },
     {
@@ -126,6 +134,15 @@
         "tf_app_ids"
       ],
       "settings": [
+        {
+          "id": "tf_app_ids",
+          "name": "监控的应用 ID 列表",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "placeholder": "格式：appId#0（0未加入，1已加入）",
+          "desc": "打开 TestFlight 链接会自动捕获，也可在此手动查看或编辑"
+        },
         {
           "id": "tf_loon_count",
           "name": "每次执行循环次数 (LOON_COUNT)",
