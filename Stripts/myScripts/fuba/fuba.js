@@ -1,6 +1,6 @@
 /*
 福利吧签到 for Quantumult X (优化版)
-功能：自动签到、记录连续天数、获取积分、多域名自动切换
+功能：自动签到、记录连续天数、获取积分、多域名自动切换、今日已签静默跳过
 支持：BoxJs 配置
 */
 
@@ -25,6 +25,14 @@ const backupDomains = [
 !(async () => {
     try {
         $.log("🚀 福利吧签到脚本启动");
+
+        // 检查今日是否已成功签到，已签则直接静默跳过（失败时不会记录今日日期，后续定时会自动重试）
+        const today = new Date().toDateString();
+        if ($prefs.valueForKey("fuba_last_sign_date") === today) {
+            $.log("✅ 今日已成功签到，跳过本次定时执行");
+            return;
+        }
+
         if (!config.cookie) throw new Error("未配置 Cookie，请先在 BoxJs 中填写");
 
         // 1. 尝试签到（支持自动切换域名）
@@ -127,7 +135,7 @@ async function performSign(domain) {
     }
 
     // 4. 执行签到请求
-    const fullSignUrl = signUrl.startsWith("http") ? signUrl : `${baseUrl}/${signUrl}`;
+    const fullSignUrl = signUrl.startsWith("http") ? signUrl : `${baseUrl}/${signUrl.replace(/^\//, "")}`;
     $.log(`🔗 签到链接: ${fullSignUrl}`);
     const signHtml = await request({
         url: fullSignUrl,
@@ -256,7 +264,7 @@ function request(options) {
         const timeout = setTimeout(() => reject(new Error("请求超时")), options.timeout || 20000);
         $task.fetch(options).then(resp => {
             clearTimeout(timeout);
-            if (resp.statusCode === 200) resolve(resp.body);
+            if (resp.statusCode === 200) resolve(resp.body || "");
             else reject(new Error(`HTTP ${resp.statusCode}`));
         }, reason => {
             clearTimeout(timeout);
