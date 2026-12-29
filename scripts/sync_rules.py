@@ -34,6 +34,7 @@ SOURCES = {
     "rules/github.list": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/GitHub/GitHub.list",
     "rules/talkatone.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/talkatone.list",
     "rules/geoip-cn.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list",
+    "rules/filter-fix.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filterFix.list",
 }
 
 SUFFIX_TYPES = {"host-suffix", "domain-suffix"}
