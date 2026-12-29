@@ -37,6 +37,12 @@ SOURCES = {
     "rules/filter-fix.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filterFix.list",
 }
 
+# Rewrite snippets mirrored verbatim (no dedupe). Upstream requires a
+# Quantumult X User-Agent, otherwise it returns 403.
+REWRITES = {
+    "rewrites/magicbox-rule-filter.snippet": "https://magicrule.pages.dev/modules/quantumultx-rule-filter/quantumultx-rule-filter.snippet",
+}
+
 SUFFIX_TYPES = {"host-suffix", "domain-suffix"}
 HOST_TYPES = {"host", "domain"}
 
@@ -100,6 +106,13 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(cleaned, encoding="utf-8")
         print(f"{rel}: {before} -> {after} (removed {before - after}, AND converted {converted}, AND dropped {dropped_and})")
+    for rel, url in REWRITES.items():
+        req = urllib.request.Request(url, headers={"User-Agent": "Quantumult%20X/1.10.0"})
+        text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+        target = root / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+        print(f"{rel}: mirrored {len(text)} bytes")
 
 
 if __name__ == "__main__":
