@@ -41,7 +41,33 @@ SOURCES = {
 # Quantumult X User-Agent, otherwise it returns 403.
 REWRITES = {
     "rewrites/magicbox-rule-filter.snippet": "https://magicrule.pages.dev/modules/quantumultx-rule-filter/quantumultx-rule-filter.snippet",
+    "rewrites/adblock-rewrite.snippet": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet",
 }
+
+# echo-response body files must live in the local Data directory; a URL
+# reference never works. Lines pointing at a reject template file are
+# equivalent to the built-in reject rewrite of the same name.
+ECHO_REJECT = {"reject-dict", "reject-array", "reject-200", "reject-img"}
+ECHO_RE = re.compile(
+    r"^(?P<regex>\S+)(?P<header>\s+\S+)?\s+url(?P<andheader>-and-header)?\s+echo-response\s+.*?"
+    r"echo-response\s+https?://\S+/(?P<name>[\w-]+)\.(?:json|txt|html)$"
+)
+
+
+def fix_echo_response(text):
+    out, converted, unmapped = [], 0, 0
+    for line in text.splitlines():
+        m = ECHO_RE.match(line.strip())
+        if m and m.group("name") in ECHO_REJECT:
+            header = m.group("header") or ""
+            kind = "url-and-header" if m.group("andheader") else "url"
+            out.append(f"{m.group('regex')}{header} {kind} {m.group('name')}")
+            converted += 1
+            continue
+        if "echo-response" in line and "script-" not in line and "http" in line:
+            unmapped += 1
+        out.append(line)
+    return "\n".join(out).rstrip() + "\n", converted, unmapped
 
 SUFFIX_TYPES = {"host-suffix", "domain-suffix"}
 HOST_TYPES = {"host", "domain"}
@@ -108,11 +134,16 @@ def main():
         print(f"{rel}: {before} -> {after} (removed {before - after}, AND converted {converted}, AND dropped {dropped_and})")
     for rel, url in REWRITES.items():
         req = urllib.request.Request(url, headers={"User-Agent": "Quantumult%20X/1.10.0"})
-        text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+        try:
+            text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+        except Exception as e:
+            print(f"{rel}: fetch failed ({e}), keeping existing copy")
+            continue
+        text, converted, unmapped = fix_echo_response(text)
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
-        print(f"{rel}: mirrored {len(text)} bytes")
+        target.write_text(text, encoding="utf-8")
+        print(f"{rel}: mirrored {len(text)} bytes, echo-response converted {converted}, unmapped {unmapped}")
 
 
 if __name__ == "__main__":
