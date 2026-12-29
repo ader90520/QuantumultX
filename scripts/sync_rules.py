@@ -4,9 +4,13 @@
 Categories stay in separate files. Dedupe rules:
 - exact duplicate rule lines keep only the first
 - host/DOMAIN lines covered by a host-suffix/DOMAIN-SUFFIX are dropped
+- Clash AND combination rules are converted to host-keyword using their
+  DOMAIN-KEYWORD part (specific enough on its own); AND rules without a
+  keyword are dropped and counted
 - comment/header lines from upstream are preserved
 """
 import pathlib
+import re
 import urllib.request
 
 SOURCES = {
@@ -39,13 +43,20 @@ def dedupe(text):
 
     seen = set()
     out = []
-    before = after = 0
+    before = after = converted = dropped_and = 0
     for line in lines:
         s = line.strip()
         if not s or s.startswith(("#", ";", "//")):
             out.append(line)
             continue
         before += 1
+        if s.upper().startswith("AND"):
+            m = re.search(r"(?:DOMAIN|HOST)-KEYWORD\s*,\s*([^),]+)", s, re.IGNORECASE)
+            if not m:
+                dropped_and += 1
+                continue
+            line = s = f"host-keyword, {m.group(1).strip()}"
+            converted += 1
         key = ",".join(p.strip().lower() for p in s.split(","))
         if key in seen:
             continue
@@ -58,7 +69,7 @@ def dedupe(text):
         seen.add(key)
         out.append(line)
         after += 1
-    return "\n".join(out).rstrip() + "\n", before, after
+    return "\n".join(out).rstrip() + "\n", before, after, converted, dropped_and
 
 
 def main():
@@ -66,11 +77,11 @@ def main():
     for rel, url in SOURCES.items():
         req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
         text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
-        cleaned, before, after = dedupe(text)
+        cleaned, before, after, converted, dropped_and = dedupe(text)
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(cleaned, encoding="utf-8")
-        print(f"{rel}: {before} -> {after} (removed {before - after})")
+        print(f"{rel}: {before} -> {after} (removed {before - after}, AND converted {converted}, AND dropped {dropped_and})")
 
 
 if __name__ == "__main__":
