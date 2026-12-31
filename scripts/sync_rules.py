@@ -35,7 +35,30 @@ SOURCES = {
     "rules/talkatone.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/talkatone.list",
     "rules/geoip-cn.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list",
     "rules/filter-fix.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filterFix.list",
+    "rules/ai-plus.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Ai.list",
+    "rules/muse.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Muse.list",
 }
+
+# Upstream writes the built-in "proxy" policy; route these through the
+# user's 人工智能 policy group instead. Only the policy field (3rd) is
+# replaced, never domains or comments.
+POLICY_OVERRIDES = {
+    "rules/ai-plus.list": "人工智能",
+    "rules/muse.list": "人工智能",
+}
+
+
+def apply_policy_override(text, policy):
+    out = []
+    for line in text.splitlines():
+        s = line.strip()
+        if s and not s.startswith(("#", ";", "//")):
+            parts = line.split(",")
+            if len(parts) >= 3 and parts[2].strip() == "proxy":
+                parts[2] = f" {policy}"
+                line = ",".join(parts)
+        out.append(line)
+    return "\n".join(out) + "\n"
 
 # Rewrite snippets mirrored verbatim (no dedupe). Upstream requires a
 # Quantumult X User-Agent, otherwise it returns 403.
@@ -127,6 +150,8 @@ def main():
     for rel, url in SOURCES.items():
         req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
         text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+        if rel in POLICY_OVERRIDES:
+            text = apply_policy_override(text, POLICY_OVERRIDES[rel])
         cleaned, before, after, converted, dropped_and = dedupe(text)
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
