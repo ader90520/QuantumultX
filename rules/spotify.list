@@ -1,8 +1,10 @@
-# NAME: Spotify
-# AUTHOR: blackmatrix7
+#!name=Spotify
+#!desc=Spotify 分流，走 Spotify 策略
+#!author=blackmatrix7
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 30
 
 HOST,audio4-ak-spotify-com.akamaized.net,Spotify

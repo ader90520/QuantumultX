@@ -1,8 +1,10 @@
-# NAME: AI分流增强
-# AUTHOR: eulac-dev
+#!name=AI分流增强
+#!desc=海外 AI 软件全家桶分流，走人工智能策略
+#!author=eulac-dev
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 263
 
 # 海外 AI 软件全家桶 · Quantumult X 代理分流规则

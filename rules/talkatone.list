@@ -1,11 +1,12 @@
-# NAME: Talkatone
-# AUTHOR: 奶思
+#!name=Talkatone
+#!desc=Talkatone 分流，走美国节点策略
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 6
 
-#!desc=对Talkatone相关服务进行分流，建议选择美区
 #############################################
 
 host-suffix, tktn.be, Talkatone

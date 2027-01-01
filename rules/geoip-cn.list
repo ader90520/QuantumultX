@@ -1,8 +1,10 @@
-# NAME: GeoIP_CN
-# AUTHOR: 奶思
+#!name=GeoIP_CN
+#!desc=中国大陆 IP 直连
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 1
 
 # QX加到分流中，Loon、Surge加到规则中

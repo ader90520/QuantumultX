@@ -1,11 +1,12 @@
-# NAME: 小红书IP
-# AUTHOR: 奶思
+#!name=小红书IP
+#!desc=小红书域名直连
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 1
 
-#!desc=分流选择支持的地区
 #############################################
 
 DOMAIN-SUFFIX, edith.xiaohongshu.com

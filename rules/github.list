@@ -1,8 +1,10 @@
-# NAME: GitHub
-# AUTHOR: blackmatrix7
+#!name=GitHub
+#!desc=GitHub 分流，走自动选择策略
+#!author=blackmatrix7
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 31
 
 HOST-SUFFIX,atom.io,GitHub

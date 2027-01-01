@@ -1,8 +1,10 @@
-# NAME: ResourceSite
-# AUTHOR: eulac-dev
+#!name=ResourceSite
+#!desc=影视资源站点分流直连
+#!author=eulac-dev
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 21
 
 #玩偶哥哥

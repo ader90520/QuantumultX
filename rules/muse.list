@@ -1,8 +1,10 @@
-# NAME: Muse分流
-# AUTHOR: eulac-dev
+#!name=Muse分流
+#!desc=Meta Muse 分流，走人工智能策略
+#!author=eulac-dev
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 23
 
 # Meta Muse (muse.ai) · Quantumult X 分流规则

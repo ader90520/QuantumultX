@@ -1,8 +1,10 @@
-# NAME: 秋风广告拦截
-# AUTHOR: 秋风
+#!name=秋风广告拦截
+#!desc=秋风广告规则，走广告拦截策略
+#!author=秋风
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 1002
 
 #Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule

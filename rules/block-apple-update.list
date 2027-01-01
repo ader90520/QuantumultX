@@ -1,11 +1,12 @@
-# NAME: 苹果屏蔽系统更新
-# AUTHOR: 奶思
+#!name=苹果屏蔽系统更新
+#!desc=屏蔽苹果系统更新检测
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 9
 
-#!desc=如果屏蔽苹果系统更新策略选择reject
 #############################################
 
 host, xp.apple.com, reject

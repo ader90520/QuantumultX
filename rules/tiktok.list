@@ -1,8 +1,10 @@
-# NAME: TikTok
-# AUTHOR: blackmatrix7
+#!name=TikTok
+#!desc=TikTok 分流，走海外抖音策略
+#!author=blackmatrix7
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 35
 
 HOST,lf16-effectcdn.byteeffecttos-g.com,TikTok

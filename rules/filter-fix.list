@@ -1,11 +1,12 @@
-# NAME: 分流修正
-# AUTHOR: 奶思
+#!name=分流修正
+#!desc=分流修正，误判域名改回直连
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 63
 
-#!desc=修正某些被分流到外区的国内网站，不要设置策略偏好
 #############################################
 # > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
 # > "reject-200"    策略返回 HTTP 状态码 200,不附带任何额外内容

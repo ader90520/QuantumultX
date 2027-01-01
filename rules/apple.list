@@ -1,8 +1,10 @@
-# NAME: 苹果服务
-# AUTHOR: blackmatrix7
+#!name=苹果服务
+#!desc=苹果服务分流，走苹果服务策略
+#!author=blackmatrix7
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 1617
 
 # HOST-WILDCARD: 15

@@ -1,11 +1,12 @@
-# NAME: 快手IP
-# AUTHOR: 奶思
+#!name=快手IP
+#!desc=快手域名直连
+#!author=奶思
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 2
 
-#!desc=分流选择支持的地区
 #############################################
 
 DOMAIN-SUFFIX, gifshow.com

@@ -1,8 +1,10 @@
-# NAME: 微信直连
-# AUTHOR: blackmatrix7
+#!name=微信直连
+#!desc=微信域名直连
+#!author=blackmatrix7
+#!version=1.0
+#!updated=2027-01-01
+#!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# REPO: https://github.com/ader90520/QuantumultX
-# UPDATED: 2027-01-01 09:30
 # TOTAL: 33
 
 # IP-ASN: 1

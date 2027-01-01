@@ -9,8 +9,9 @@ Categories stay in separate files. Dedupe rules:
   keyword are dropped and counted
 - comment lines from upstream are preserved, except upstream metadata
   headers (NAME/AUTHOR/REPO/UPDATED/TOTAL and equivalents), which are
-  replaced by a uniform header the Quantumult X resource-parser panel
-  reads: NAME / AUTHOR / REPO / UPDATED / TOTAL
+  replaced by a uniform header in the official resource-parser format
+  (#!name / #!desc / #!author / #!version / #!updated / #!homepage,
+  Quantumult X build 993+), plus MAINTAINER / TOTAL comment lines
 """
 import datetime
 import pathlib
@@ -106,6 +107,33 @@ AUTHORS = {
     "rules/muse.list": "eulac-dev",
 }
 
+# One-line descriptions for the #!desc header field.
+DESCS = {
+    "rules/adblock.list": "广告域名拦截，走广告拦截策略",
+    "rules/ai.list": "海外 AI 服务分流，走人工智能策略",
+    "rules/douyin.list": "大陆抖音域名分流，走大陆抖音策略",
+    "rules/panvod.list": "主流网盘与影视站点分流直连",
+    "rules/resourcesite.list": "影视资源站点分流直连",
+    "rules/wechat.list": "微信域名直连",
+    "rules/microsoft.list": "微软服务分流直连",
+    "rules/qiufeng.list": "秋风广告规则，走广告拦截策略",
+    "rules/block-apple-update.list": "屏蔽苹果系统更新检测",
+    "rules/redbook.list": "小红书域名直连",
+    "rules/kuaishou.list": "快手域名直连",
+    "rules/tiktok.list": "TikTok 分流，走海外抖音策略",
+    "rules/telegram.list": "Telegram 分流，走电报消息策略",
+    "rules/apple.list": "苹果服务分流，走苹果服务策略",
+    "rules/twitter.list": "Twitter 分流，走美国节点策略",
+    "rules/google.list": "Google 服务分流，走谷歌服务策略",
+    "rules/spotify.list": "Spotify 分流，走 Spotify 策略",
+    "rules/github.list": "GitHub 分流，走自动选择策略",
+    "rules/talkatone.list": "Talkatone 分流，走美国节点策略",
+    "rules/geoip-cn.list": "中国大陆 IP 直连",
+    "rules/filter-fix.list": "分流修正，误判域名改回直连",
+    "rules/ai-plus.list": "海外 AI 软件全家桶分流，走人工智能策略",
+    "rules/muse.list": "Meta Muse 分流，走人工智能策略",
+}
+
 # Upstream metadata header lines, in the formats the sources use.
 # Stripped only from the leading comment block, before the first rule,
 # so section comments inside the file are kept.
@@ -115,7 +143,7 @@ UPSTREAM_HEADER_RE = re.compile(
     r"Title|Total lines|Version|Update time|Update content)\s*:",
     re.IGNORECASE,
 )
-UPSTREAM_BANG_RE = re.compile(r"^#!(name|author|homepage|raw-url|icon|date|support|tg-channel|tg-group)[=:：]", re.IGNORECASE)
+UPSTREAM_BANG_RE = re.compile(r"^#!(name|desc|author|version|updated|homepage|raw-url|icon|date|support|tg-channel|tg-group)[=:：]", re.IGNORECASE)
 UPSTREAM_SEP_RE = re.compile(r"^#-{5,}$")
 
 
@@ -139,11 +167,13 @@ def strip_upstream_header(text):
 def add_header(rel, text, total):
     now = datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Shanghai"))
     header = (
-        f"# NAME: {NAMES.get(rel, rel)}\n"
-        f"# AUTHOR: {AUTHORS.get(rel, 'unknown')}\n"
+        f"#!name={NAMES.get(rel, rel)}\n"
+        f"#!desc={DESCS.get(rel, '')}\n"
+        f"#!author={AUTHORS.get(rel, 'unknown')}\n"
+        "#!version=1.0\n"
+        f"#!updated={now:%Y-%m-%d}\n"
+        "#!homepage=https://github.com/ader90520/QuantumultX\n"
         "# MAINTAINER: ader90520\n"
-        "# REPO: https://github.com/ader90520/QuantumultX\n"
-        f"# UPDATED: {now:%Y-%m-%d %H:%M}\n"
         f"# TOTAL: {total}\n"
         "\n"
     )
