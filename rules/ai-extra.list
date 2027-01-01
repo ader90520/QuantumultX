@@ -5,39 +5,17 @@
 #!updated=2027-01-01
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# TOTAL: 34
+# TOTAL: 12
 
 host, gateway.bingviz.microsoft.net, 人工智能
 host, gateway.bingviz.microsoftapp.net, 人工智能
-host, in.appcenter.ms, 人工智能
-host, odc.officeapps.live.com, 人工智能
 host, services.bingapis.com, 人工智能
-host-suffix, algolia.net, 人工智能
 host-suffix, api.microsoftapp.net, 人工智能
-host-suffix, auth0.com, 人工智能
 host-suffix, bing-shopping.microsoft-falcon.io, 人工智能
-host-suffix, challenges.cloudflare.com, 人工智能
-host-suffix, client-api.arkoselabs.com, 人工智能
-host-suffix, events.statsigapi.net, 人工智能
-host-suffix, featuregates.org, 人工智能
-host-suffix, identrust.com, 人工智能
-host-suffix, intercom.io, 人工智能
-host-suffix, intercomcdn.com, 人工智能
-host-suffix, launchdarkly.com, 人工智能
-host-suffix, observeit.net, 人工智能
 host-suffix, openaiapi-site.azureedge.net, 人工智能
 host-suffix, openaicom.imgix.net, 人工智能
-host-suffix, segment.io, 人工智能
-host-suffix, sentry.io, 人工智能
-host-suffix, stripe.com, 人工智能
 host-keyword, openaicom-api, 人工智能
-ip-cidr, 24.199.123.28/32, 人工智能
-ip-cidr, 64.23.132.171/32, 人工智能
-ip-asn, 14061, 人工智能
-ip-asn, 20473, 人工智能
 host-keyword, colab, 人工智能
-host-keyword, developerprofiles, 人工智能
 host-keyword, generativelanguage, 人工智能
 host-suffix, ai.com, 人工智能
-host-suffix, api.statsig.com, 人工智能
 host-keyword, openai, 人工智能

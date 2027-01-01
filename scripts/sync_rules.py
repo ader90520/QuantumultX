@@ -66,6 +66,34 @@ MERGED_SOURCES = {
         ],
         "exclude": ["rules/ai.list", "rules/ai-plus.list", "rules/muse.list"],
         "policy": "人工智能",
+        # Generic infrastructure the upstream lists bundle in (payment,
+        # monitoring, support chat, login, analytics, feature flags,
+        # captcha, certificates). Routing these through 人工智能 would
+        # affect unrelated services, so they are dropped on every sync.
+        # Only domains clearly belonging to Copilot/Gemini/OpenAI stay.
+        "drop_domains": [
+            "in.appcenter.ms",            # Microsoft app analytics
+            "odc.officeapps.live.com",    # generic Office apps
+            "algolia.net",                # search SaaS
+            "auth0.com",                  # login SaaS
+            "challenges.cloudflare.com",  # captcha
+            "client-api.arkoselabs.com",  # captcha
+            "events.statsigapi.net",      # analytics / feature flags
+            "api.statsig.com",            # analytics / feature flags
+            "featuregates.org",           # feature flags
+            "identrust.com",              # certificates
+            "intercom.io",                # support chat
+            "intercomcdn.com",            # support chat CDN
+            "launchdarkly.com",           # feature flags
+            "observeit.net",              # monitoring
+            "segment.io",                 # analytics
+            "sentry.io",                  # error monitoring
+            "stripe.com",                 # payment
+        ],
+        "drop_keywords": ["developerprofiles"],
+        # IP-ASN covers whole hosting ranges and bare IP-CIDRs here are
+        # generic cloud hosts; neither belongs in a domain supplement.
+        "drop_types": ["ip-asn", "ip-cidr", "ip6-cidr"],
     },
 }
 
@@ -335,12 +363,28 @@ def sync_merged(root, rel, spec):
                 suffixes.add(value)
             elif kind in KEYWORD_TYPES:
                 keywords.add(value)
-    kept, total, excluded = [], 0, 0
+    drop_domains = spec.get("drop_domains", [])
+    drop_keywords = set(spec.get("drop_keywords", []))
+    drop_types = set(spec.get("drop_types", []))
+
+    def dropped(kind, value):
+        if kind in drop_types:
+            return True
+        if kind in KEYWORD_TYPES and value in drop_keywords:
+            return True
+        if kind in HOST_TYPES | SUFFIX_TYPES:
+            return any(value == d or value.endswith("." + d) for d in drop_domains)
+        return False
+
+    kept, total, excluded, generic = [], 0, 0, 0
     for url in spec["urls"]:
         req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
         text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
         for kind, value, line in rule_lines(strip_upstream_header(text)):
             total += 1
+            if dropped(kind, value):
+                generic += 1
+                continue
             if covered_by(kind, value, exact, suffixes, keywords):
                 excluded += 1
                 continue
@@ -357,6 +401,7 @@ def sync_merged(root, rel, spec):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(cleaned, encoding="utf-8")
     print(f"{rel}: sources {total}, already covered {excluded}, "
+          f"generic dropped {generic}, "
           f"merged dedupe {before} -> {after} new rules")
 
 
