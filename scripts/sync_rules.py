@@ -21,7 +21,6 @@ import zoneinfo
 
 SOURCES = {
     "rules/adblock.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filter.list",
-    "rules/ai.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list",
     "rules/douyin.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Douyin.list",
     "rules/panvod.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/PanVod.list",
     "rules/resourcesite.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/ResourceSite.list",
@@ -41,30 +40,36 @@ SOURCES = {
     "rules/talkatone.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/talkatone.list",
     "rules/geoip-cn.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list",
     "rules/filter-fix.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filterFix.list",
-    "rules/ai-plus.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Ai.list",
-    "rules/muse.list": "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Muse.list",
 }
 
-# Upstream writes the built-in "proxy" policy; route these through the
-# user's 人工智能 policy group instead. Only the policy field (3rd) is
-# replaced, never domains or comments.
-POLICY_OVERRIDES = {
-    "rules/ai-plus.list": "人工智能",
-    "rules/muse.list": "人工智能",
-}
+POLICY_OVERRIDES = {}
 
 # Several upstream lists merged into one file, deduplicated across the
-# sources and against the files in "exclude" (only rules not already
-# covered by those files are kept). The policy field of every kept rule
-# is set to "policy" (upstream writes its own list name there).
+# sources (exact duplicates, hosts/suffixes covered by a broader
+# host-suffix, and hosts/suffixes covered by a host-keyword). The
+# policy field of every kept rule is set to "policy". URL groups with
+# "apply_drops" also get the generic-infrastructure exclusions below;
+# the other sources keep their IP rules and specific subdomains.
 MERGED_SOURCES = {
-    "rules/ai-extra.list": {
-        "urls": [
-            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Copilot/Copilot.list",
-            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list",
-            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI/OpenAI.list",
+    "rules/ai.list": {
+        "groups": [
+            # 奶思 AI合集
+            ["https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list"],
+            # eulac-dev Ai + Muse
+            [
+                "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Ai.list",
+                "https://raw.githubusercontent.com/eulac-dev/Proxy/main/QuantumultX/Rules/Muse.list",
+            ],
+            # blackmatrix7 Copilot/Gemini/OpenAI supplement
+            {
+                "apply_drops": True,
+                "urls": [
+                    "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Copilot/Copilot.list",
+                    "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list",
+                    "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI/OpenAI.list",
+                ],
+            },
         ],
-        "exclude": ["rules/ai.list", "rules/ai-plus.list", "rules/muse.list"],
         "policy": "人工智能",
         # Generic infrastructure the upstream lists bundle in (payment,
         # monitoring, support chat, login, analytics, feature flags,
@@ -101,7 +106,7 @@ MERGED_SOURCES = {
 # and the upstream author of each list.
 NAMES = {
     "rules/adblock.list": "广告拦截合集",
-    "rules/ai.list": "AI分流合集",
+    "rules/ai.list": "AI分流",
     "rules/douyin.list": "抖音IP",
     "rules/panvod.list": "PanVod",
     "rules/resourcesite.list": "ResourceSite",
@@ -121,14 +126,11 @@ NAMES = {
     "rules/talkatone.list": "Talkatone",
     "rules/geoip-cn.list": "GeoIP_CN",
     "rules/filter-fix.list": "分流修正",
-    "rules/ai-plus.list": "AI分流增强",
-    "rules/muse.list": "Muse分流",
-    "rules/ai-extra.list": "AI补充",
 }
 
 AUTHORS = {
     "rules/adblock.list": "奶思",
-    "rules/ai.list": "lodepuly, 奶思",
+    "rules/ai.list": "奶思, eulac-dev, blackmatrix7",
     "rules/douyin.list": "奶思",
     "rules/panvod.list": "eulac-dev",
     "rules/resourcesite.list": "eulac-dev",
@@ -148,15 +150,12 @@ AUTHORS = {
     "rules/talkatone.list": "奶思",
     "rules/geoip-cn.list": "奶思",
     "rules/filter-fix.list": "奶思",
-    "rules/ai-plus.list": "eulac-dev",
-    "rules/muse.list": "eulac-dev",
-    "rules/ai-extra.list": "blackmatrix7",
 }
 
 # One-line descriptions for the #!desc header field.
 DESCS = {
     "rules/adblock.list": "广告域名拦截，走广告拦截策略",
-    "rules/ai.list": "海外 AI 服务分流，走人工智能策略",
+    "rules/ai.list": "海外 AI 分流（奶思 AI合集 + eulac-dev Ai/Muse + blackmatrix7 Copilot/Gemini/OpenAI 合并去重），走人工智能策略",
     "rules/douyin.list": "大陆抖音域名分流，走大陆抖音策略",
     "rules/panvod.list": "主流网盘与影视站点分流直连",
     "rules/resourcesite.list": "影视资源站点分流直连",
@@ -176,9 +175,6 @@ DESCS = {
     "rules/talkatone.list": "Talkatone 分流，走美国节点策略",
     "rules/geoip-cn.list": "中国大陆 IP 直连",
     "rules/filter-fix.list": "分流修正，误判域名改回直连",
-    "rules/ai-plus.list": "海外 AI 软件全家桶分流，走人工智能策略",
-    "rules/muse.list": "Meta Muse 分流，走人工智能策略",
-    "rules/ai-extra.list": "Copilot/Gemini/OpenAI 补充域名（已去重现有 AI 规则），走人工智能策略",
 }
 
 # Upstream metadata header lines, in the formats the sources use.
@@ -339,12 +335,13 @@ def rule_lines(text):
     return out
 
 
-def covered_by(kind, value, exact, suffixes, keywords):
-    if (kind, value) in exact:
-        return True
+def covered_by(kind, value, suffixes, keywords):
     if kind in HOST_TYPES | SUFFIX_TYPES:
         labels = value.split(".")
-        if any(".".join(labels[i:]) in suffixes for i in range(len(labels))):
+        # A host is covered by an equal suffix; a suffix only by a
+        # strictly broader one (not by itself).
+        start = 0 if kind in HOST_TYPES else 1
+        if any(".".join(labels[i:]) in suffixes for i in range(start, len(labels))):
             return True
         if any(k in value for k in keywords):
             return True
@@ -352,17 +349,6 @@ def covered_by(kind, value, exact, suffixes, keywords):
 
 
 def sync_merged(root, rel, spec):
-    exact, suffixes, keywords = set(), set(), set()
-    for other in spec["exclude"]:
-        path = root / other
-        if not path.exists():
-            continue
-        for kind, value, _ in rule_lines(path.read_text(encoding="utf-8")):
-            exact.add((kind, value))
-            if kind in SUFFIX_TYPES:
-                suffixes.add(value)
-            elif kind in KEYWORD_TYPES:
-                keywords.add(value)
     drop_domains = spec.get("drop_domains", [])
     drop_keywords = set(spec.get("drop_keywords", []))
     drop_types = set(spec.get("drop_types", []))
@@ -376,34 +362,58 @@ def sync_merged(root, rel, spec):
             return any(value == d or value.endswith("." + d) for d in drop_domains)
         return False
 
-    kept, total, excluded, generic = [], 0, 0, 0
-    for url in spec["urls"]:
-        req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
-        text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
-        for kind, value, line in rule_lines(strip_upstream_header(text)):
-            total += 1
-            if dropped(kind, value):
-                generic += 1
-                continue
-            if covered_by(kind, value, exact, suffixes, keywords):
-                excluded += 1
-                continue
-            parts = [p.strip() for p in line.split(",")]
-            parts[0] = parts[0].lower()
-            if len(parts) >= 3:
-                parts[2] = spec["policy"]
-            else:
-                parts.append(spec["policy"])
-            kept.append(", ".join(parts[:3] + parts[3:]))
-    cleaned, before, after, converted, dropped_and = dedupe("\n".join(kept) + "\n")
-    cleaned = add_header(rel, cleaned, after)
+    candidates, total, generic, converted, dropped_and = [], 0, 0, 0, 0
+    for group in spec["groups"]:
+        if isinstance(group, dict):
+            urls, apply_drops = group["urls"], group.get("apply_drops", False)
+        else:
+            urls, apply_drops = group, False
+        for url in urls:
+            req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
+            text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+            for kind, value, line in rule_lines(strip_upstream_header(text)):
+                total += 1
+                if line.upper().startswith("AND"):
+                    m = re.search(r"(?:DOMAIN|HOST)-KEYWORD\s*,\s*([^),]+)", line, re.IGNORECASE)
+                    if not m:
+                        dropped_and += 1
+                        continue
+                    value = m.group(1).strip().lower()
+                    kind, line = "host-keyword", f"host-keyword, {value}"
+                    converted += 1
+                if apply_drops and dropped(kind, value):
+                    generic += 1
+                    continue
+                parts = [q.strip() for q in line.split(",")]
+                # Normalize synonymous type names so cross-source
+                # duplicates (domain-suffix vs host-suffix) dedupe.
+                kind = {"domain": "host", "domain-suffix": "host-suffix",
+                        "domain-keyword": "host-keyword"}.get(kind, kind)
+                parts[0] = kind
+                if len(parts) >= 3 and parts[2].lower() != "no-resolve":
+                    parts[2] = spec["policy"]
+                elif len(parts) >= 3:  # keep the no-resolve option
+                    parts.insert(2, spec["policy"])
+                else:
+                    parts.append(spec["policy"])
+                candidates.append((kind, value, ", ".join(parts)))
+
+    suffixes = {v for k, v, _ in candidates if k in SUFFIX_TYPES}
+    keywords = {v for k, v, _ in candidates if k in KEYWORD_TYPES}
+    seen, kept, covered = set(), [], 0
+    for kind, value, line in candidates:
+        if (kind, value) in seen or covered_by(kind, value, suffixes, keywords):
+            covered += 1
+            continue
+        seen.add((kind, value))
+        kept.append(line)
+    cleaned = add_header(rel, "\n".join(kept) + "\n", len(kept))
     target = root / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(cleaned, encoding="utf-8")
-    print(f"{rel}: sources {total}, already covered {excluded}, "
-          f"generic dropped {generic}, "
-          f"merged dedupe {before} -> {after} new rules")
-
+    print(f"{rel}: sources {total}, generic dropped {generic}, "
+          f"AND converted {converted}, AND dropped {dropped_and}, "
+          f"duplicate/covered {covered} -> {len(kept)} merged rules")
 
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent

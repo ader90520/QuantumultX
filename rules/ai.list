@@ -1,162 +1,304 @@
-#!name=AI分流合集
-#!desc=海外 AI 服务分流，走人工智能策略
-#!author=lodepuly, 奶思
+#!name=AI分流
+#!desc=海外 AI 分流（奶思 AI合集 + eulac-dev Ai/Muse + blackmatrix7 Copilot/Gemini/OpenAI 合并去重），走人工智能策略
+#!author=奶思, eulac-dev, blackmatrix7
 #!version=1.0
 #!updated=2027-01-01
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
-# TOTAL: 124
+# TOTAL: 295
 
-#############################################
-# 收录标准：国内直连无法正常使用（GFW / 官方不支持大陆）才进本列表。
-# 已排除可直连产品：Trae、Manus、Cursor、JetBrains AI、Windsurf/Codeium/Devin、
-# Groq/OpenRouter/Cohere/Midjourney/ElevenLabs、Cloudflare AI Gateway，
-# 以及 App Store / iCloud / apple-relay 等 Apple 通用或区域策略域名。
-# 参考：MetaCubeX geosite/gfw、厂商地区支持说明、国内可用性对照。
-#############################################
-
-# OpenAI ChatGPT / Sora
-host-keyword, chatgpt-async-webps-prod-
-host-keyword, openaicom-api-
-DOMAIN, chatgpt.livekit.cloud
-DOMAIN, host.livekit.cloud
-DOMAIN-SUFFIX, turn.livekit.cloud
-DOMAIN, openai.com.cdn.cloudflare.net
-DOMAIN, openai-api.arkoselabs.com
-DOMAIN, openaiapi-site.azureedge.net
-DOMAIN, openaiassets.blob.core.windows.net
-DOMAIN, openaicom.imgix.net
-DOMAIN, openaicomproductionae4b.blob.core.windows.net
-DOMAIN, production-openaicom-storage.azureedge.net
-DOMAIN-SUFFIX, chat.com
-DOMAIN-SUFFIX, chatgpt.com
-DOMAIN-SUFFIX, oaistatic.com
-DOMAIN-SUFFIX, oaistatsig.com
-DOMAIN-SUFFIX, oaiusercontent.com
-DOMAIN-SUFFIX, openai.com
-DOMAIN-SUFFIX, openai.org
-DOMAIN-SUFFIX, sora.com
-
-# GitHub Copilot / Microsoft Copilot（大陆官方不可用 / 端点不稳定）
-DOMAIN, copilot-proxy.githubusercontent.com
-DOMAIN, copilot-telemetry-service.githubusercontent.com
-DOMAIN, copilot-telemetry.githubusercontent.com
-DOMAIN, copilot-workspace.githubnext.com
-DOMAIN, copilotprodattachments.blob.core.windows.net
-DOMAIN, production-copilot-host-westus.webpubsub.azure.com
-DOMAIN, copilot.microsoft.com
-DOMAIN, sydney.bing.com
-DOMAIN-SUFFIX, githubcopilot.com
-DOMAIN-SUFFIX, copilot.cloud.microsoft
-DOMAIN-SUFFIX, copilot.com
-DOMAIN-SUFFIX, copilot-stg.com
-
-# Google Gemini / NotebookLM / DeepMind / Antigravity
-DOMAIN, ai.google.dev
-DOMAIN, aida.googleapis.com
-DOMAIN, aicode.googleapis.com
-DOMAIN, aisandbox-pa.googleapis.com
-DOMAIN, aistudio.google.com
-DOMAIN, alkalicore-pa.clients6.google.com
-DOMAIN, alkalimakersuite-pa.clients6.google.com
-DOMAIN, webchannel-alkalimakersuite-pa.clients6.google.com
-DOMAIN, antigravity-pa.googleapis.com
-DOMAIN, antigravity.googleapis.com
-DOMAIN, appsgenaiserver-pa.clients6.google.com
-DOMAIN, appsgenaiserver-pa.googleapis.com
-DOMAIN, bard.google.com
-DOMAIN, cloudaicompanion.googleapis.com
-DOMAIN, cloudcode-pa.googleapis.com
-DOMAIN, daily-cloudcode-pa.googleapis.com
-DOMAIN, deepmind.com
-DOMAIN, deepmind.google
-DOMAIN, geller-pa.googleapis.com
-DOMAIN, gemini.google.com
-DOMAIN, geminiweb-pa.clients6.google.com
-DOMAIN, generativeai.google
-DOMAIN, generativelanguage.googleapis.com
-DOMAIN, jules.google.com
-DOMAIN, makersuite.google.com
-DOMAIN, notebooklm-pa.googleapis.com
-DOMAIN, notebooklm.googleapis.com
-DOMAIN, notebooklm.google.com
-DOMAIN, proactivebackend-pa.googleapis.com
-DOMAIN, robinfrontend-pa.googleapis.com
-DOMAIN-SUFFIX, antigravity.google
-DOMAIN-SUFFIX, antigravity-unleash.goog
-DOMAIN-SUFFIX, gemini.google
-DOMAIN-SUFFIX, notebooklm.google
-DOMAIN-SUFFIX, jules.google
-DOMAIN-SUFFIX, labs.google
-DOMAIN-SUFFIX, flow.google
-DOMAIN-SUFFIX, opal.google
-DOMAIN-SUFFIX, gemma.ai
-DOMAIN-SUFFIX, ai.studio
-DOMAIN-SUFFIX, stitch.withgoogle.com
-
-# Anthropic Claude
-DOMAIN, anthropic.auth0.com
-DOMAIN, anthropic-com.ghost.io
-DOMAIN, servd-anthropic-website.b-cdn.net
-DOMAIN, anthropic.com.cdn.cloudflare.net
-DOMAIN-SUFFIX, anthropic.com
-DOMAIN-SUFFIX, anthropic.team
-DOMAIN-SUFFIX, claude.ai
-DOMAIN-SUFFIX, claude.app
-DOMAIN-SUFFIX, claude.com
-DOMAIN-SUFFIX, claude.dev
-DOMAIN-SUFFIX, claude.new
-DOMAIN-SUFFIX, claude.site
-DOMAIN-SUFFIX, clau.de
-DOMAIN-SUFFIX, claudeusercontent.com
-DOMAIN-SUFFIX, claudemcpclient.com
-DOMAIN-SUFFIX, claudemcpcontent.com
-DOMAIN-SUFFIX, claudepages.dev
-DOMAIN-SUFFIX, ant.dev
-DOMAIN-SUFFIX, antspace.dev
-IP-CIDR, 160.79.104.0/21, no-resolve
-IP-CIDR6, 2607:6bc0::/32, no-resolve
-
-# Meta AI / Muse（Meta 被墙；Muse 2026-09）
-DOMAIN, hatch.ecto1.ai
-DOMAIN, node.hatch.one
-DOMAIN, genai-hatch-realtime.facebook.com
-DOMAIN, meta-ai-realtime.facebook.com
-DOMAIN, ar-genai.graph.meta.com
-DOMAIN, imagine.meta.com
-DOMAIN-SUFFIX, meta.ai
-DOMAIN-SUFFIX, muse.ai
-DOMAIN-SUFFIX, metaaivm.com
-DOMAIN-SUFFIX, metaaiusercontent.com
-DOMAIN-SUFFIX, customer.prod.willow606.com
-
-# Perplexity AI
-DOMAIN, pplx-res.cloudinary.com
-DOMAIN, ppl-ai-file-upload.s3.amazonaws.com
-DOMAIN-SUFFIX, pplx.ai
-DOMAIN-SUFFIX, perplexity.ai
-DOMAIN-SUFFIX, perplexity.com
-
-# Mistral AI
-DOMAIN-SUFFIX, mistral.ai
-
-# Grok / xAI
-DOMAIN-SUFFIX, x.ai
-DOMAIN-SUFFIX, grok.com
-DOMAIN-SUFFIX, grok.x.com
-DOMAIN-SUFFIX, grokusercontent.com
-DOMAIN-SUFFIX, grokcli.io
-DOMAIN-SUFFIX, grokbot.com
-DOMAIN-SUFFIX, grokipedia.com
-
-# Poe
-DOMAIN-SUFFIX, poe.com
-DOMAIN-SUFFIX, poecdn.net
-
-# Hugging Face
-DOMAIN-SUFFIX, huggingface.co
-DOMAIN-SUFFIX, hf.co
-DOMAIN-SUFFIX, hf.space
-
-# Cerebras
-DOMAIN-SUFFIX, cerebras.ai
+host-keyword, chatgpt-async-webps-prod-, 人工智能
+host-keyword, openaicom-api-, 人工智能
+host-suffix, turn.livekit.cloud, 人工智能
+host-suffix, chat.com, 人工智能
+host-suffix, chatgpt.com, 人工智能
+host-suffix, oaistatic.com, 人工智能
+host-suffix, oaistatsig.com, 人工智能
+host-suffix, oaiusercontent.com, 人工智能
+host-suffix, sora.com, 人工智能
+host, copilot-proxy.githubusercontent.com, 人工智能
+host, copilot-telemetry-service.githubusercontent.com, 人工智能
+host, copilot-telemetry.githubusercontent.com, 人工智能
+host, copilot-workspace.githubnext.com, 人工智能
+host, copilotprodattachments.blob.core.windows.net, 人工智能
+host-suffix, githubcopilot.com, 人工智能
+host-suffix, copilot.cloud.microsoft, 人工智能
+host-suffix, copilot.com, 人工智能
+host-suffix, copilot-stg.com, 人工智能
+host, ai.google.dev, 人工智能
+host-suffix, antigravity.google, 人工智能
+host-suffix, antigravity-unleash.goog, 人工智能
+host-suffix, gemini.google, 人工智能
+host-suffix, notebooklm.google, 人工智能
+host-suffix, jules.google, 人工智能
+host-suffix, labs.google, 人工智能
+host-suffix, flow.google, 人工智能
+host-suffix, opal.google, 人工智能
+host-suffix, gemma.ai, 人工智能
+host-suffix, ai.studio, 人工智能
+host-suffix, stitch.withgoogle.com, 人工智能
+host, anthropic.auth0.com, 人工智能
+host, anthropic-com.ghost.io, 人工智能
+host, servd-anthropic-website.b-cdn.net, 人工智能
+host, anthropic.com.cdn.cloudflare.net, 人工智能
+host-suffix, anthropic.com, 人工智能
+host-suffix, anthropic.team, 人工智能
+host-suffix, claude.ai, 人工智能
+host-suffix, claude.app, 人工智能
+host-suffix, claude.com, 人工智能
+host-suffix, claude.dev, 人工智能
+host-suffix, claude.new, 人工智能
+host-suffix, claude.site, 人工智能
+host-suffix, clau.de, 人工智能
+host-suffix, claudeusercontent.com, 人工智能
+host-suffix, claudemcpclient.com, 人工智能
+host-suffix, claudemcpcontent.com, 人工智能
+host-suffix, claudepages.dev, 人工智能
+host-suffix, ant.dev, 人工智能
+host-suffix, antspace.dev, 人工智能
+ip-cidr, 160.79.104.0/21, 人工智能, no-resolve
+ip-cidr6, 2607:6bc0::/32, 人工智能, no-resolve
+host, hatch.ecto1.ai, 人工智能
+host, node.hatch.one, 人工智能
+host, genai-hatch-realtime.facebook.com, 人工智能
+host, meta-ai-realtime.facebook.com, 人工智能
+host, ar-genai.graph.meta.com, 人工智能
+host, imagine.meta.com, 人工智能
+host-suffix, meta.ai, 人工智能
+host-suffix, muse.ai, 人工智能
+host-suffix, metaaivm.com, 人工智能
+host-suffix, metaaiusercontent.com, 人工智能
+host-suffix, customer.prod.willow606.com, 人工智能
+host, pplx-res.cloudinary.com, 人工智能
+host, ppl-ai-file-upload.s3.amazonaws.com, 人工智能
+host-suffix, pplx.ai, 人工智能
+host-suffix, perplexity.ai, 人工智能
+host-suffix, perplexity.com, 人工智能
+host-suffix, mistral.ai, 人工智能
+host-suffix, x.ai, 人工智能
+host-suffix, grok.com, 人工智能
+host-suffix, grok.x.com, 人工智能
+host-suffix, grokusercontent.com, 人工智能
+host-suffix, grokcli.io, 人工智能
+host-suffix, grokbot.com, 人工智能
+host-suffix, grokipedia.com, 人工智能
+host-suffix, poe.com, 人工智能
+host-suffix, poecdn.net, 人工智能
+host-suffix, huggingface.co, 人工智能
+host-suffix, hf.co, 人工智能
+host-suffix, hf.space, 人工智能
+host-suffix, cerebras.ai, 人工智能
+host-suffix, chatgpt.site, 人工智能
+host-suffix, searchgpt.com, 人工智能
+host-suffix, crixet.com, 人工智能
+host-suffix, chatgpt.livekit.cloud, 人工智能
+host-suffix, host.livekit.cloud, 人工智能
+host, client-api.arkoselabs.com, 人工智能
+host, challenges.cloudflare.com, 人工智能
+host, checkout.stripe.com, 人工智能
+host, js.stripe.com, 人工智能
+host, m.stripe.network, 人工智能
+host, q.stripe.com, 人工智能
+host, browser-intake-datadoghq.com, 人工智能
+host, o207216.ingest.sentry.io, 人工智能
+host, o207216.ingest.us.sentry.io, 人工智能
+host, o33249.ingest.sentry.io, 人工智能
+host, o33249.ingest.us.sentry.io, 人工智能
+host, static.cloudflareinsights.com, 人工智能
+host, api.statsig.com, 人工智能
+host, events.statsigapi.net, 人工智能
+host-wildcard, chatgpt-async-webps-prod-*.webpubsub.azure.com, 人工智能
+ip-cidr, 102.37.57.54/32, 人工智能
+ip-cidr, 13.71.25.29/32, 人工智能
+ip-cidr, 135.220.40.201/32, 人工智能
+ip-cidr, 172.203.39.49/32, 人工智能
+ip-cidr, 172.207.173.200/32, 人工智能
+ip-cidr, 172.214.226.198/32, 人工智能
+ip-cidr, 191.233.251.27/32, 人工智能
+ip-cidr, 20.162.96.163/32, 人工智能
+ip-cidr, 20.168.48.117/32, 人工智能
+ip-cidr, 20.184.36.134/32, 人工智能
+ip-cidr, 20.203.144.245/32, 人工智能
+ip-cidr, 20.74.221.21/32, 人工智能
+ip-cidr, 4.151.200.38/32, 人工智能
+ip-cidr, 4.155.146.196/32, 人工智能
+ip-cidr, 4.197.172.116/32, 人工智能
+ip-cidr, 4.217.235.100/32, 人工智能
+ip-cidr, 4.245.198.13/32, 人工智能
+ip-cidr, 40.118.236.137/32, 人工智能
+ip-cidr, 51.4.112.173/32, 人工智能
+ip-cidr, 52.143.181.161/32, 人工智能
+ip-cidr, 68.155.152.41/32, 人工智能
+ip-cidr, 72.146.20.246/32, 人工智能
+ip-cidr, 74.248.148.7/32, 人工智能
+host, cdn.usefathom.com, 人工智能
+host-suffix, deepmind.com, 人工智能
+host-suffix, deepmind.google, 人工智能
+host-suffix, generativeai.google, 人工智能
+host-suffix, g.ai, 人工智能
+host-suffix, google.com, 人工智能
+host-suffix, googleapis.com, 人工智能
+host-suffix, gstatic.com, 人工智能
+host-suffix, googleusercontent.com, 人工智能
+host-suffix, groksupport.com, 人工智能
+host-suffix, groktpcontent.com, 人工智能
+host-suffix, grok-sandbox.com, 人工智能
+host-suffix, groq.com, 人工智能
+host, xai.chronosphere.io, 人工智能
+host-suffix, museai.com, 人工智能
+host, hatch.club, 人工智能
+host, meta-ohttp-config-prod.fastly-edge.com, 人工智能
+host, meta-ohttp-relay-prod.fastly-edge.com, 人工智能
+host, shortwave.facebook.com, 人工智能
+host, edge-metaclaw.c10r.facebook.com, 人工智能
+host, edge-metaclaw-http.c10r.facebook.com, 人工智能
+host, ep7.facebook.com, 人工智能
+host, auth.meta.com, 人工智能
+host, accounts.meta.com, 人工智能
+host, accountscenter.meta.com, 人工智能
+host, gateway.accountscenter.meta.com, 人工智能
+host, meta.graph.meta.com, 人工智能
+host, ar.graph.meta.com, 人工智能
+host, graph.facebook.com, 人工智能
+host, b-graph.facebook.com, 人工智能
+host, connect.facebook.net, 人工智能
+host-suffix, microsoft.com, 人工智能
+host-suffix, msn.com, 人工智能
+host-suffix, bing.com, 人工智能
+host-suffix, azure.com, 人工智能
+host-suffix, you.com, 人工智能
+host-suffix, phind.com, 人工智能
+host-suffix, elicit.com, 人工智能
+host-suffix, consensus.app, 人工智能
+host-suffix, scite.ai, 人工智能
+host-suffix, semanticscholar.org, 人工智能
+host-suffix, cohere.com, 人工智能
+host-suffix, cohere.ai, 人工智能
+host-suffix, together.ai, 人工智能
+host-suffix, together.xyz, 人工智能
+host-suffix, replicate.com, 人工智能
+host-suffix, replicate.delivery, 人工智能
+host-suffix, openrouter.ai, 人工智能
+host-suffix, character.ai, 人工智能
+host-suffix, pi.ai, 人工智能
+host-suffix, inflection.ai, 人工智能
+host-suffix, ai21.com, 人工智能
+host-suffix, aleph-alpha.com, 人工智能
+host-suffix, deepinfra.com, 人工智能
+host-suffix, fireworks.ai, 人工智能
+host-suffix, novita.ai, 人工智能
+host-suffix, fal.ai, 人工智能
+host-suffix, fal.run, 人工智能
+host-suffix, modal.com, 人工智能
+host-suffix, baseten.co, 人工智能
+host-suffix, anyscale.com, 人工智能
+host, gateway.ai.cloudflare.com, 人工智能
+host, api.cloudflare.com, 人工智能
+host, api.ngc.nvidia.com, 人工智能
+host, api.nvidia.com, 人工智能
+host-suffix, cursor.com, 人工智能
+host-suffix, cursor.sh, 人工智能
+host-suffix, windsurf.com, 人工智能
+host-suffix, codeium.com, 人工智能
+host-suffix, jetbrains.ai, 人工智能
+host-suffix, grazie.ai, 人工智能
+host-suffix, tabnine.com, 人工智能
+host-suffix, replit.com, 人工智能
+host-suffix, replit.dev, 人工智能
+host-suffix, repl.co, 人工智能
+host-suffix, v0.dev, 人工智能
+host-suffix, vercel.com, 人工智能
+host-suffix, bolt.new, 人工智能
+host-suffix, lovable.dev, 人工智能
+host-suffix, sourcegraph.com, 人工智能
+host-suffix, continue.dev, 人工智能
+host-suffix, greptile.com, 人工智能
+host-suffix, augmentcode.com, 人工智能
+host-suffix, cline.bot, 人工智能
+host-suffix, roocode.com, 人工智能
+host-suffix, kiro.dev, 人工智能
+host, grazie.aws.intellij.net, 人工智能
+host, aws-language-servers.us-east-1.amazonaws.com, 人工智能
+host, aws-toolkit-language-servers.amazonaws.com, 人工智能
+host, client-telemetry.us-east-1.amazonaws.com, 人工智能
+host-suffix, midjourney.com, 人工智能
+host-suffix, runwayml.com, 人工智能
+host-suffix, runway.com, 人工智能
+host-suffix, pika.art, 人工智能
+host-suffix, lumalabs.ai, 人工智能
+host-suffix, dreammachine.ai, 人工智能
+host-suffix, stability.ai, 人工智能
+host-suffix, stabilityai.com, 人工智能
+host-suffix, ideogram.ai, 人工智能
+host-suffix, leonardo.ai, 人工智能
+host-suffix, civitai.com, 人工智能
+host-suffix, krea.ai, 人工智能
+host-suffix, recraft.ai, 人工智能
+host-suffix, higgsfield.ai, 人工智能
+host-suffix, heygen.com, 人工智能
+host-suffix, synthesia.io, 人工智能
+host-suffix, d-id.com, 人工智能
+host-suffix, veed.io, 人工智能
+host-suffix, pika.style, 人工智能
+host-suffix, magnific.ai, 人工智能
+host-suffix, freepik.com, 人工智能
+host-suffix, blackforestlabs.ai, 人工智能
+host-suffix, bfl.ai, 人工智能
+host-suffix, flux.ai, 人工智能
+host-suffix, reve.art, 人工智能
+host-suffix, elevenlabs.io, 人工智能
+host-suffix, suno.com, 人工智能
+host-suffix, suno.ai, 人工智能
+host-suffix, udio.com, 人工智能
+host-suffix, descript.com, 人工智能
+host-suffix, otter.ai, 人工智能
+host-suffix, fireflies.ai, 人工智能
+host-suffix, assemblyai.com, 人工智能
+host-suffix, deepgram.com, 人工智能
+host-suffix, play.ht, 人工智能
+host-suffix, murf.ai, 人工智能
+host-suffix, resemble.ai, 人工智能
+host-suffix, speechify.com, 人工智能
+host-suffix, aiva.ai, 人工智能
+host-suffix, soundraw.io, 人工智能
+host-suffix, gamma.app, 人工智能
+host-suffix, napkin.ai, 人工智能
+host-suffix, tome.app, 人工智能
+host-suffix, beautiful.ai, 人工智能
+host-suffix, canva.com, 人工智能
+host-suffix, adobe.com, 人工智能
+host-suffix, notion.so, 人工智能
+host-suffix, notion.com, 人工智能
+host-suffix, deepl.com, 人工智能
+host-suffix, grammarly.com, 人工智能
+host-suffix, jasper.ai, 人工智能
+host-suffix, copy.ai, 人工智能
+host-suffix, writesonic.com, 人工智能
+host-suffix, quillbot.com, 人工智能
+host-suffix, wordtune.com, 人工智能
+host-suffix, mem.ai, 人工智能
+host-suffix, reflect.app, 人工智能
+host-suffix, tldv.io, 人工智能
+host-suffix, fathom.video, 人工智能
+host-suffix, grain.com, 人工智能
+host-suffix, krisp.ai, 人工智能
+host-suffix, tavus.io, 人工智能
+host-suffix, wordware.ai, 人工智能
+host, guzzoni.apple.com, 人工智能
+host, guzzoni.smoot.apple.com, 人工智能
+host, gspe1-ssl.ls.apple.com, 人工智能
+host, smoot.apple.com, 人工智能
+host, apple-relay.apple.com, 人工智能
+host, apple-relay.cloudflare.com, 人工智能
+host, apple-relay.fastly-edge.com, 人工智能
+host, cp4.cloudflare.com, 人工智能
+host, gateway.bingviz.microsoft.net, 人工智能
+host, gateway.bingviz.microsoftapp.net, 人工智能
+host, services.bingapis.com, 人工智能
+host-suffix, api.microsoftapp.net, 人工智能
+host-suffix, bing-shopping.microsoft-falcon.io, 人工智能
+host-keyword, openaicom-api, 人工智能
+host-keyword, colab, 人工智能
+host-keyword, generativelanguage, 人工智能
+host-suffix, ai.com, 人工智能
+host-keyword, openai, 人工智能
