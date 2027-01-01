@@ -6,12 +6,15 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 6
+#!arg switch enable = true
+#!arg title enable = 启用Talkatone
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 
-host-suffix, tktn.be, Talkatone
-host, mfx.mobilefuse.co, Talkatone
-IP-CIDR, 50.117.27.0/24, Talkatone
-IP-CIDR, 69.46.75.0/24, Talkatone
-IP-CIDR, 205.164.56.29/24, Talkatone
-IP-CIDR, 63.251.124.0/24, Talkatone
+{{{enable}}}host-suffix, tktn.be, Talkatone
+{{{enable}}}host, mfx.mobilefuse.co, Talkatone
+{{{enable}}}IP-CIDR, 50.117.27.0/24, Talkatone
+{{{enable}}}IP-CIDR, 69.46.75.0/24, Talkatone
+{{{enable}}}IP-CIDR, 205.164.56.29/24, Talkatone
+{{{enable}}}IP-CIDR, 63.251.124.0/24, Talkatone

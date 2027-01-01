@@ -6,8 +6,11 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 2
+#!arg switch enable = true
+#!arg title enable = 启用抖音IP
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 
-DOMAIN-SUFFIX, amemv.com
-DOMAIN-SUFFIX, douyinvod.com
+{{{enable}}}DOMAIN-SUFFIX, amemv.com
+{{{enable}}}DOMAIN-SUFFIX, douyinvod.com

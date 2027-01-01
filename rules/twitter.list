@@ -6,32 +6,35 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 26
+#!arg switch enable = true
+#!arg title enable = 启用Twitter
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 
-DOMAIN-SUFFIX,ads-twitter.com
-DOMAIN-SUFFIX,cms-twdigitalassets.com
-DOMAIN-SUFFIX,periscope.tv
-DOMAIN-SUFFIX,pscp.tv
-DOMAIN-SUFFIX,t.co
-DOMAIN-SUFFIX,tellapart.com
-DOMAIN-SUFFIX,tweetdeck.com
-DOMAIN-SUFFIX,twimg.co
-DOMAIN-SUFFIX,twimg.com
-DOMAIN-SUFFIX,twimg.org
-DOMAIN-SUFFIX,twitpic.com
-DOMAIN-SUFFIX,twitter.biz
-DOMAIN-SUFFIX,twitter.com
-DOMAIN-SUFFIX,twitter.jp
-DOMAIN-SUFFIX,twittercommunity.com
-DOMAIN-SUFFIX,twitterflightschool.com
-DOMAIN-SUFFIX,twitterinc.com
-DOMAIN-SUFFIX,twitteroauth.com
-DOMAIN-SUFFIX,twitterstat.us
-DOMAIN-SUFFIX,twtrdns.net
-DOMAIN-SUFFIX,twttr.com
-DOMAIN-SUFFIX,twttr.net
-DOMAIN-SUFFIX,twvid.com
-DOMAIN-SUFFIX,vine.co
-DOMAIN-SUFFIX,x.com
-DOMAIN-KEYWORD,twitter
+{{{enable}}}DOMAIN-SUFFIX,ads-twitter.com
+{{{enable}}}DOMAIN-SUFFIX,cms-twdigitalassets.com
+{{{enable}}}DOMAIN-SUFFIX,periscope.tv
+{{{enable}}}DOMAIN-SUFFIX,pscp.tv
+{{{enable}}}DOMAIN-SUFFIX,t.co
+{{{enable}}}DOMAIN-SUFFIX,tellapart.com
+{{{enable}}}DOMAIN-SUFFIX,tweetdeck.com
+{{{enable}}}DOMAIN-SUFFIX,twimg.co
+{{{enable}}}DOMAIN-SUFFIX,twimg.com
+{{{enable}}}DOMAIN-SUFFIX,twimg.org
+{{{enable}}}DOMAIN-SUFFIX,twitpic.com
+{{{enable}}}DOMAIN-SUFFIX,twitter.biz
+{{{enable}}}DOMAIN-SUFFIX,twitter.com
+{{{enable}}}DOMAIN-SUFFIX,twitter.jp
+{{{enable}}}DOMAIN-SUFFIX,twittercommunity.com
+{{{enable}}}DOMAIN-SUFFIX,twitterflightschool.com
+{{{enable}}}DOMAIN-SUFFIX,twitterinc.com
+{{{enable}}}DOMAIN-SUFFIX,twitteroauth.com
+{{{enable}}}DOMAIN-SUFFIX,twitterstat.us
+{{{enable}}}DOMAIN-SUFFIX,twtrdns.net
+{{{enable}}}DOMAIN-SUFFIX,twttr.com
+{{{enable}}}DOMAIN-SUFFIX,twttr.net
+{{{enable}}}DOMAIN-SUFFIX,twvid.com
+{{{enable}}}DOMAIN-SUFFIX,vine.co
+{{{enable}}}DOMAIN-SUFFIX,x.com
+{{{enable}}}DOMAIN-KEYWORD,twitter

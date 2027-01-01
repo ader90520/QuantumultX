@@ -6,35 +6,38 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 31
+#!arg switch enable = true
+#!arg title enable = 启用GitHub
+#!arg info enable = 关闭后整份规则不生效
 
-HOST-SUFFIX,atom.io,GitHub
-HOST-SUFFIX,dependabot.com,GitHub
-HOST-SUFFIX,ghcr.io,GitHub
-HOST-SUFFIX,git.io,GitHub
-HOST-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net,GitHub
-HOST-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,GitHub
-HOST-SUFFIX,github-cloud.s3.amazonaws.com,GitHub
-HOST-SUFFIX,github.blog,GitHub
-HOST-SUFFIX,github.com,GitHub
-HOST-SUFFIX,github.community,GitHub
-HOST-SUFFIX,github.dev,GitHub
-HOST-SUFFIX,github.io,GitHub
-HOST-SUFFIX,githubapp.com,GitHub
-HOST-SUFFIX,githubassets.com,GitHub
-HOST-SUFFIX,githubcopilot.com,GitHub
-HOST-SUFFIX,githubhackathon.com,GitHub
-HOST-SUFFIX,githubnext.com,GitHub
-HOST-SUFFIX,githubpreview.dev,GitHub
-HOST-SUFFIX,githubstatus.com,GitHub
-HOST-SUFFIX,githubuniverse.com,GitHub
-HOST-SUFFIX,githubusercontent.com,GitHub
-HOST-SUFFIX,myoctocat.com,GitHub
-HOST-SUFFIX,npm.community,GitHub
-HOST-SUFFIX,npmjs.com,GitHub
-HOST-SUFFIX,npmjs.org,GitHub
-HOST-SUFFIX,opensource.guide,GitHub
-HOST-SUFFIX,rawgit.com,GitHub
-HOST-SUFFIX,rawgithub.com,GitHub
-HOST-SUFFIX,repo.new,GitHub
-HOST-SUFFIX,thegithubshop.com,GitHub
-HOST-KEYWORD,github,GitHub
+{{{enable}}}HOST-SUFFIX,atom.io,GitHub
+{{{enable}}}HOST-SUFFIX,dependabot.com,GitHub
+{{{enable}}}HOST-SUFFIX,ghcr.io,GitHub
+{{{enable}}}HOST-SUFFIX,git.io,GitHub
+{{{enable}}}HOST-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net,GitHub
+{{{enable}}}HOST-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,GitHub
+{{{enable}}}HOST-SUFFIX,github-cloud.s3.amazonaws.com,GitHub
+{{{enable}}}HOST-SUFFIX,github.blog,GitHub
+{{{enable}}}HOST-SUFFIX,github.com,GitHub
+{{{enable}}}HOST-SUFFIX,github.community,GitHub
+{{{enable}}}HOST-SUFFIX,github.dev,GitHub
+{{{enable}}}HOST-SUFFIX,github.io,GitHub
+{{{enable}}}HOST-SUFFIX,githubapp.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubassets.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubcopilot.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubhackathon.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubnext.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubpreview.dev,GitHub
+{{{enable}}}HOST-SUFFIX,githubstatus.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubuniverse.com,GitHub
+{{{enable}}}HOST-SUFFIX,githubusercontent.com,GitHub
+{{{enable}}}HOST-SUFFIX,myoctocat.com,GitHub
+{{{enable}}}HOST-SUFFIX,npm.community,GitHub
+{{{enable}}}HOST-SUFFIX,npmjs.com,GitHub
+{{{enable}}}HOST-SUFFIX,npmjs.org,GitHub
+{{{enable}}}HOST-SUFFIX,opensource.guide,GitHub
+{{{enable}}}HOST-SUFFIX,rawgit.com,GitHub
+{{{enable}}}HOST-SUFFIX,rawgithub.com,GitHub
+{{{enable}}}HOST-SUFFIX,repo.new,GitHub
+{{{enable}}}HOST-SUFFIX,thegithubshop.com,GitHub
+{{{enable}}}HOST-KEYWORD,github,GitHub

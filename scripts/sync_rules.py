@@ -11,7 +11,10 @@ Categories stay in separate files. Dedupe rules:
   headers (NAME/AUTHOR/REPO/UPDATED/TOTAL and equivalents), which are
   replaced by a uniform header in the official resource-parser format
   (#!name / #!desc / #!author / #!version / #!updated / #!homepage,
-  Quantumult X build 993+), plus MAINTAINER / TOTAL comment lines
+  Quantumult X build 993+), plus MAINTAINER / TOTAL comment lines.
+  Each list also declares an "enable" switch argument (#!arg) and
+  every rule line is prefixed with {{{enable}}}, so the whole list
+  can be switched off in the resource parser panel (default on).
 """
 import datetime
 import pathlib
@@ -186,7 +189,7 @@ UPSTREAM_HEADER_RE = re.compile(
     r"Title|Total lines|Version|Update time|Update content)\s*:",
     re.IGNORECASE,
 )
-UPSTREAM_BANG_RE = re.compile(r"^#!(name|desc|author|version|updated|homepage|raw-url|icon|date|support|tg-channel|tg-group)[=:：]", re.IGNORECASE)
+UPSTREAM_BANG_RE = re.compile(r"^#!(name|desc|author|version|updated|homepage|raw-url|icon|date|support|tg-channel|tg-group)[=:：]|^#!arg\s", re.IGNORECASE)
 UPSTREAM_SEP_RE = re.compile(r"^#-{5,}$")
 
 
@@ -209,8 +212,9 @@ def strip_upstream_header(text):
 
 def add_header(rel, text, total):
     now = datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Shanghai"))
+    name = NAMES.get(rel, rel)
     header = (
-        f"#!name={NAMES.get(rel, rel)}\n"
+        f"#!name={name}\n"
         f"#!desc={DESCS.get(rel, '')}\n"
         f"#!author={AUTHORS.get(rel, 'unknown')}\n"
         "#!version=1.0\n"
@@ -218,9 +222,21 @@ def add_header(rel, text, total):
         "#!homepage=https://github.com/ader90520/QuantumultX\n"
         "# MAINTAINER: ader90520\n"
         f"# TOTAL: {total}\n"
+        "#!arg switch enable = true\n"
+        f"#!arg title enable = 启用{name}\n"
+        "#!arg info enable = 关闭后整份规则不生效\n"
         "\n"
     )
-    return header + text
+    # Prefix every rule line with the enable switch so the whole list
+    # can be turned off from the resource parser panel; comment and
+    # blank lines stay untouched.
+    out = []
+    for line in text.splitlines():
+        s = line.strip()
+        if s and not s.startswith(("#", ";", "//")):
+            line = "{{{enable}}}" + line.lstrip()
+        out.append(line)
+    return header + "\n".join(out) + "\n"
 
 
 def apply_policy_override(text, policy):

@@ -6,34 +6,37 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 30
+#!arg switch enable = true
+#!arg title enable = 启用Spotify
+#!arg info enable = 关闭后整份规则不生效
 
-HOST,audio4-ak-spotify-com.akamaized.net,Spotify
-HOST,cdn-spotify-experiments.conductrics.com,Spotify
-HOST,heads-ak-spotify-com.akamaized.net,Spotify
-HOST,spotify.com.edgesuite.net,Spotify
-HOST,spotify.map.fastly.net,Spotify
-HOST,spotify.map.fastlylb.net,Spotify
-HOST-SUFFIX,audio-ak-spotify-com.akamaized.net,Spotify
-HOST-SUFFIX,byspotify.com,Spotify
-HOST-SUFFIX,heads4-ak-spotify-com.akamaized.net,Spotify
-HOST-SUFFIX,pscdn.co,Spotify
-HOST-SUFFIX,scdn.co,Spotify
-HOST-SUFFIX,spoti.fi,Spotify
-HOST-SUFFIX,spotify-com.akamaized.net,Spotify
-HOST-SUFFIX,spotify-everywhere.com,Spotify
-HOST-SUFFIX,spotify.app.link,Spotify
-HOST-SUFFIX,spotify.com,Spotify
-HOST-SUFFIX,spotify.design,Spotify
-HOST-SUFFIX,spotifycdn.com,Spotify
-HOST-SUFFIX,spotifycdn.net,Spotify
-HOST-SUFFIX,spotifycharts.com,Spotify
-HOST-SUFFIX,spotifycodes.com,Spotify
-HOST-SUFFIX,spotifyforbrands.com,Spotify
-HOST-SUFFIX,spotifyjobs.com,Spotify
-HOST-SUFFIX,spotifynewsroom.jp,Spotify
-HOST-SUFFIX,spotilocal.com,Spotify
-HOST-SUFFIX,tospotify.com,Spotify
-HOST-KEYWORD,spotify,Spotify
-USER-AGENT,Spotify*,Spotify
-IP-CIDR,104.154.127.126/32,Spotify
-IP-CIDR,35.186.224.47/32,Spotify
+{{{enable}}}HOST,audio4-ak-spotify-com.akamaized.net,Spotify
+{{{enable}}}HOST,cdn-spotify-experiments.conductrics.com,Spotify
+{{{enable}}}HOST,heads-ak-spotify-com.akamaized.net,Spotify
+{{{enable}}}HOST,spotify.com.edgesuite.net,Spotify
+{{{enable}}}HOST,spotify.map.fastly.net,Spotify
+{{{enable}}}HOST,spotify.map.fastlylb.net,Spotify
+{{{enable}}}HOST-SUFFIX,audio-ak-spotify-com.akamaized.net,Spotify
+{{{enable}}}HOST-SUFFIX,byspotify.com,Spotify
+{{{enable}}}HOST-SUFFIX,heads4-ak-spotify-com.akamaized.net,Spotify
+{{{enable}}}HOST-SUFFIX,pscdn.co,Spotify
+{{{enable}}}HOST-SUFFIX,scdn.co,Spotify
+{{{enable}}}HOST-SUFFIX,spoti.fi,Spotify
+{{{enable}}}HOST-SUFFIX,spotify-com.akamaized.net,Spotify
+{{{enable}}}HOST-SUFFIX,spotify-everywhere.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotify.app.link,Spotify
+{{{enable}}}HOST-SUFFIX,spotify.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotify.design,Spotify
+{{{enable}}}HOST-SUFFIX,spotifycdn.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotifycdn.net,Spotify
+{{{enable}}}HOST-SUFFIX,spotifycharts.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotifycodes.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotifyforbrands.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotifyjobs.com,Spotify
+{{{enable}}}HOST-SUFFIX,spotifynewsroom.jp,Spotify
+{{{enable}}}HOST-SUFFIX,spotilocal.com,Spotify
+{{{enable}}}HOST-SUFFIX,tospotify.com,Spotify
+{{{enable}}}HOST-KEYWORD,spotify,Spotify
+{{{enable}}}USER-AGENT,Spotify*,Spotify
+{{{enable}}}IP-CIDR,104.154.127.126/32,Spotify
+{{{enable}}}IP-CIDR,35.186.224.47/32,Spotify

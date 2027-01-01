@@ -6,7 +6,10 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 1
+#!arg switch enable = true
+#!arg title enable = 启用小红书IP
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 
-DOMAIN-SUFFIX, edith.xiaohongshu.com
+{{{enable}}}DOMAIN-SUFFIX, edith.xiaohongshu.com

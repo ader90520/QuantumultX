@@ -6,38 +6,41 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 33
+#!arg switch enable = true
+#!arg title enable = 启用微信直连
+#!arg info enable = 关闭后整份规则不生效
 
 # IP-ASN: 1
-HOST,apd-pcdnwxlogin.teg.tencent-cloud.net,WeChat
-HOST,btrace.qq.com,WeChat
-HOST,dldir1.qq.com,WeChat
-HOST,slife.xy-asia.com,WeChat
-HOST,soup.v.qq.com,WeChat
-HOST,vweixinf.tc.qq.com,WeChat
-HOST,weixin110.qq.com,WeChat
-HOST,wup.imtt.qq.com,WeChat
-HOST-SUFFIX,iot-tencent.com,WeChat
-HOST-SUFFIX,lbs.gtimg.com,WeChat
-HOST-SUFFIX,map.qq.com,WeChat
-HOST-SUFFIX,qlogo.cn,WeChat
-HOST-SUFFIX,qpic.cn,WeChat
-HOST-SUFFIX,servicewechat.com,WeChat
-HOST-SUFFIX,tenpay.com,WeChat
-HOST-SUFFIX,up-hl.3g.qq.com,WeChat
-HOST-SUFFIX,vweixinthumb.tc.qq.com,WeChat
-HOST-SUFFIX,wechat.com,WeChat
-HOST-SUFFIX,wechatlegal.net,WeChat
-HOST-SUFFIX,wechatos.net,WeChat
-HOST-SUFFIX,wechatpay.com,WeChat
-HOST-SUFFIX,weixin.com,WeChat
-HOST-SUFFIX,weixin.qq.com,WeChat
-HOST-SUFFIX,weixinbridge.com,WeChat
-HOST-SUFFIX,weixinsxy.com,WeChat
-HOST-SUFFIX,wx.gtimg.com,WeChat
-HOST-SUFFIX,wx.qq.com,WeChat
-HOST-SUFFIX,wxapp.tc.qq.com,WeChat
-HOST-SUFFIX,wxs.qq.com,WeChat
-HOST-SUFFIX,yun-hl.3g.qq.com,WeChat
-USER-AGENT,MicroMessenger*,WeChat
-USER-AGENT,WeChat*,WeChat
-IP-ASN,132203,WeChat
+{{{enable}}}HOST,apd-pcdnwxlogin.teg.tencent-cloud.net,WeChat
+{{{enable}}}HOST,btrace.qq.com,WeChat
+{{{enable}}}HOST,dldir1.qq.com,WeChat
+{{{enable}}}HOST,slife.xy-asia.com,WeChat
+{{{enable}}}HOST,soup.v.qq.com,WeChat
+{{{enable}}}HOST,vweixinf.tc.qq.com,WeChat
+{{{enable}}}HOST,weixin110.qq.com,WeChat
+{{{enable}}}HOST,wup.imtt.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,iot-tencent.com,WeChat
+{{{enable}}}HOST-SUFFIX,lbs.gtimg.com,WeChat
+{{{enable}}}HOST-SUFFIX,map.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,qlogo.cn,WeChat
+{{{enable}}}HOST-SUFFIX,qpic.cn,WeChat
+{{{enable}}}HOST-SUFFIX,servicewechat.com,WeChat
+{{{enable}}}HOST-SUFFIX,tenpay.com,WeChat
+{{{enable}}}HOST-SUFFIX,up-hl.3g.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,vweixinthumb.tc.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,wechat.com,WeChat
+{{{enable}}}HOST-SUFFIX,wechatlegal.net,WeChat
+{{{enable}}}HOST-SUFFIX,wechatos.net,WeChat
+{{{enable}}}HOST-SUFFIX,wechatpay.com,WeChat
+{{{enable}}}HOST-SUFFIX,weixin.com,WeChat
+{{{enable}}}HOST-SUFFIX,weixin.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,weixinbridge.com,WeChat
+{{{enable}}}HOST-SUFFIX,weixinsxy.com,WeChat
+{{{enable}}}HOST-SUFFIX,wx.gtimg.com,WeChat
+{{{enable}}}HOST-SUFFIX,wx.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,wxapp.tc.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,wxs.qq.com,WeChat
+{{{enable}}}HOST-SUFFIX,yun-hl.3g.qq.com,WeChat
+{{{enable}}}USER-AGENT,MicroMessenger*,WeChat
+{{{enable}}}USER-AGENT,WeChat*,WeChat
+{{{enable}}}IP-ASN,132203,WeChat

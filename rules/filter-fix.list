@@ -6,6 +6,9 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 63
+#!arg switch enable = true
+#!arg title enable = 启用分流修正
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 # > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -18,124 +21,124 @@
 
 
 # >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
-host, ad.12306.cn, direct
+{{{enable}}}host, ad.12306.cn, direct
 
 
 
 
 # >>>>>>>>>>>>>>> ✅ A ✅ <<<<<<<<<<<<<<
 # > anti-ad
-host-keyword, anti-ad.net, direct
+{{{enable}}}host-keyword, anti-ad.net, direct
 
 # > Alibaba
-host,log.mmstat.com, direct
-host,sycm.mmstat.com, direct
+{{{enable}}}host,log.mmstat.com, direct
+{{{enable}}}host,sycm.mmstat.com, direct
 
 # > 爱影视
-host,static.jssp.tv, direct
-host,lain.bgm.tv, direct
-host,tiao.cjkypo.com, direct
-host,ok.zuidapic.com, direct
-host,ts.thefilehosting.com, direct
-host,deo.shopeemobile.com, direct
-host,m3u8.255tv.tk, direct
-host,m3u8.mstopq.com, direct
-host,ain.bgm.tv, direct
-host-keyword,vip.lz-cdn, direct
-host-keyword,ax1x.com, direct
-host-keyword,o.lencr.org, direct
-host-keyword,ttcdn-tos.kkimg.cc, direct
+{{{enable}}}host,static.jssp.tv, direct
+{{{enable}}}host,lain.bgm.tv, direct
+{{{enable}}}host,tiao.cjkypo.com, direct
+{{{enable}}}host,ok.zuidapic.com, direct
+{{{enable}}}host,ts.thefilehosting.com, direct
+{{{enable}}}host,deo.shopeemobile.com, direct
+{{{enable}}}host,m3u8.255tv.tk, direct
+{{{enable}}}host,m3u8.mstopq.com, direct
+{{{enable}}}host,ain.bgm.tv, direct
+{{{enable}}}host-keyword,vip.lz-cdn, direct
+{{{enable}}}host-keyword,ax1x.com, direct
+{{{enable}}}host-keyword,o.lencr.org, direct
+{{{enable}}}host-keyword,ttcdn-tos.kkimg.cc, direct
 
 
 
 # >>>>>>>>>>>>>>> ✅ D ✅ <<<<<<<<<<<<<<
 # > 大师兄影视
-host,sdk.alibaba.com.ailbaba.me, direct
-host,img.ffzypic.com, direct
-host,img.liangzipic.com, direct
-host,img.bfzypic.com, direct
-host,img.kuaikanzy.net, direct
-host,vip.imgffzy.com, direct
-host,vip.ffzyread.com, direct
-host,cdn.jsdelivr.net, direct
-host,image.maimn.com, direct
-host-keyword,bfzycdn.com, direct
-host-keyword,vip.kuaikan-cdn, direct
-host-keyword,vip.ffzy-play, direct
-host-keyword,vip.ffzy-online, direct
+{{{enable}}}host,sdk.alibaba.com.ailbaba.me, direct
+{{{enable}}}host,img.ffzypic.com, direct
+{{{enable}}}host,img.liangzipic.com, direct
+{{{enable}}}host,img.bfzypic.com, direct
+{{{enable}}}host,img.kuaikanzy.net, direct
+{{{enable}}}host,vip.imgffzy.com, direct
+{{{enable}}}host,vip.ffzyread.com, direct
+{{{enable}}}host,cdn.jsdelivr.net, direct
+{{{enable}}}host,image.maimn.com, direct
+{{{enable}}}host-keyword,bfzycdn.com, direct
+{{{enable}}}host-keyword,vip.kuaikan-cdn, direct
+{{{enable}}}host-keyword,vip.ffzy-play, direct
+{{{enable}}}host-keyword,vip.ffzy-online, direct
 
 
 
 # >>>>>>>>>>>>>>> ✅ P ✅ <<<<<<<<<<<<<<
 # > 苹果推送服务
-host-keyword, push.apple.com, direct
+{{{enable}}}host-keyword, push.apple.com, direct
 # > 苹果时间同步
-host, time.apple.com, direct
+{{{enable}}}host, time.apple.com, direct
 # > 苹果天气服务
-host-keyword, weather-edge.apple.com, direct
-host-keyword, weather-adge.apple.com, direct
-host-suffix, weather-data.apple.com, direct
-host-suffix, weather-map.apple.com, direct
-host-suffix, weather-analytics-events.apple.com, direct
+{{{enable}}}host-keyword, weather-edge.apple.com, direct
+{{{enable}}}host-keyword, weather-adge.apple.com, direct
+{{{enable}}}host-suffix, weather-data.apple.com, direct
+{{{enable}}}host-suffix, weather-map.apple.com, direct
+{{{enable}}}host-suffix, weather-analytics-events.apple.com, direct
 # > 苹果内购服务
-host-keyword, buy.itunes.apple.com, direct
+{{{enable}}}host-keyword, buy.itunes.apple.com, direct
 # > 苹果icloud
-host-keyword, icloud.com, direct
+{{{enable}}}host-keyword, icloud.com, direct
 # > 苹果输入法相关服务
-host-keyword, api.smoot.apple.com, direct
-host-keyword, api.smoot.apple.cn, direct
+{{{enable}}}host-keyword, api.smoot.apple.com, direct
+{{{enable}}}host-keyword, api.smoot.apple.cn, direct
 # > 苹果iMessage服务
-host, init.ess.apple.com, direct
+{{{enable}}}host, init.ess.apple.com, direct
 # > 苹果其他服务
-host, smp-device-content.apple.com, direct
-host-keyword, ssl.apple.com, direct
-host-keyword, humb.apple.com, direct
-host-keyword, api-adservices.apple.com, direct
-host-keyword, ls.apple.com, direct
-host-keyword, gsa.apple.com, direct
-host-keyword, ess.apple.com, direct
+{{{enable}}}host, smp-device-content.apple.com, direct
+{{{enable}}}host-keyword, ssl.apple.com, direct
+{{{enable}}}host-keyword, humb.apple.com, direct
+{{{enable}}}host-keyword, api-adservices.apple.com, direct
+{{{enable}}}host-keyword, ls.apple.com, direct
+{{{enable}}}host-keyword, gsa.apple.com, direct
+{{{enable}}}host-keyword, ess.apple.com, direct
 # > 苹果app store
-host, itunes.apple.com, direct
+{{{enable}}}host, itunes.apple.com, direct
 # > 苹果播客
-host-keyword, amp-api.podcasts.apple.com, proxy
+{{{enable}}}host-keyword, amp-api.podcasts.apple.com, proxy
 
 
 # >>>>>>>>>>>>>>> ✅ Q ✅ <<<<<<<<<<<<<<
 # > QQ空间
-host-keyword, ctc.qzs.qzone.qq.com, direct
+{{{enable}}}host-keyword, ctc.qzs.qzone.qq.com, direct
 
 
 # >>>>>>>>>>>>>>> ✅ S ✅ <<<<<<<<<<<<<<
 # > Strava
-host,analytics.strava.com, direct
+{{{enable}}}host,analytics.strava.com, direct
 
 
 
 # >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
 # > Tencent
-host,fairplay.l.qq.com, direct
-host,livew.l.qq.com, direct
-host,vd.l.qq.com, direct
-host,vi.l.qq.com, direct
+{{{enable}}}host,fairplay.l.qq.com, direct
+{{{enable}}}host,livew.l.qq.com, direct
+{{{enable}}}host,vd.l.qq.com, direct
+{{{enable}}}host,vi.l.qq.com, direct
 
 
 
 # >>>>>>>>>>>>>>> ✅ U ✅ <<<<<<<<<<<<<<
 # > Umeng
-host,msg.umeng.com, direct
-host,msg.umengcloud.com, direct
+{{{enable}}}host,msg.umeng.com, direct
+{{{enable}}}host,msg.umengcloud.com, direct
 
 
 
 # >>>>>>>>>>>>>>> ✅ X ✅ <<<<<<<<<<<<<<
 # > 携程
-host-keyword, aw-s.tripcdn.com, direct
-host-keyword, trip.com, direct
+{{{enable}}}host-keyword, aw-s.tripcdn.com, direct
+{{{enable}}}host-keyword, trip.com, direct
 
 
 
 # > 其他分流修正
 # > 路由器后台
-ip-cidr, 192.168.0.1/24, direct
+{{{enable}}}ip-cidr, 192.168.0.1/24, direct
 # > 天翼网关
-ip-cidr, 192.168.1.1/24, direct
+{{{enable}}}ip-cidr, 192.168.1.1/24, direct

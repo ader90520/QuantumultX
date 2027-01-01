@@ -6,16 +6,19 @@
 #!homepage=https://github.com/ader90520/QuantumultX
 # MAINTAINER: ader90520
 # TOTAL: 9
+#!arg switch enable = true
+#!arg title enable = 启用苹果屏蔽系统更新
+#!arg info enable = 关闭后整份规则不生效
 
 #############################################
 
-host, xp.apple.com, reject
-host, gdmf.apple.com, reject
+{{{enable}}}host, xp.apple.com, reject
+{{{enable}}}host, gdmf.apple.com, reject
 # 经过测试 实际起作用的好像就上面两个
-host, ns.itunes.apple.com, reject
-host, appldnld.apple.com, reject
-host, mesu.apple.com, reject
-HOST-SUFFIX, iadsdk.apple.com, reject
-HOST-SUFFIX, ads.internal.unity3d.com, reject
-HOST-SUFFIX, ads.prd.ie.internal.unity3d.com, reject
-HOST-SUFFIX, unityads.unity3d.com, reject
+{{{enable}}}host, ns.itunes.apple.com, reject
+{{{enable}}}host, appldnld.apple.com, reject
+{{{enable}}}host, mesu.apple.com, reject
+{{{enable}}}HOST-SUFFIX, iadsdk.apple.com, reject
+{{{enable}}}HOST-SUFFIX, ads.internal.unity3d.com, reject
+{{{enable}}}HOST-SUFFIX, ads.prd.ie.internal.unity3d.com, reject
+{{{enable}}}HOST-SUFFIX, unityads.unity3d.com, reject
