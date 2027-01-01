@@ -53,6 +53,22 @@ POLICY_OVERRIDES = {
     "rules/muse.list": "人工智能",
 }
 
+# Several upstream lists merged into one file, deduplicated across the
+# sources and against the files in "exclude" (only rules not already
+# covered by those files are kept). The policy field of every kept rule
+# is set to "policy" (upstream writes its own list name there).
+MERGED_SOURCES = {
+    "rules/ai-extra.list": {
+        "urls": [
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Copilot/Copilot.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list",
+            "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI/OpenAI.list",
+        ],
+        "exclude": ["rules/ai.list", "rules/ai-plus.list", "rules/muse.list"],
+        "policy": "人工智能",
+    },
+}
+
 # Display names for the uniform header, matching the Quantumult X tags,
 # and the upstream author of each list.
 NAMES = {
@@ -79,6 +95,7 @@ NAMES = {
     "rules/filter-fix.list": "分流修正",
     "rules/ai-plus.list": "AI分流增强",
     "rules/muse.list": "Muse分流",
+    "rules/ai-extra.list": "AI补充",
 }
 
 AUTHORS = {
@@ -105,6 +122,7 @@ AUTHORS = {
     "rules/filter-fix.list": "奶思",
     "rules/ai-plus.list": "eulac-dev",
     "rules/muse.list": "eulac-dev",
+    "rules/ai-extra.list": "blackmatrix7",
 }
 
 # One-line descriptions for the #!desc header field.
@@ -132,6 +150,7 @@ DESCS = {
     "rules/filter-fix.list": "分流修正，误判域名改回直连",
     "rules/ai-plus.list": "海外 AI 软件全家桶分流，走人工智能策略",
     "rules/muse.list": "Meta Muse 分流，走人工智能策略",
+    "rules/ai-extra.list": "Copilot/Gemini/OpenAI 补充域名（已去重现有 AI 规则），走人工智能策略",
 }
 
 # Upstream metadata header lines, in the formats the sources use.
@@ -277,6 +296,70 @@ def dedupe(text):
     return "\n".join(out).rstrip() + "\n", before, after, converted, dropped_and
 
 
+KEYWORD_TYPES = {"host-keyword", "domain-keyword"}
+
+
+def rule_lines(text):
+    out = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith(("#", ";", "//")):
+            continue
+        kind, value = parse(s)
+        if kind and value:
+            out.append((kind, value, s))
+    return out
+
+
+def covered_by(kind, value, exact, suffixes, keywords):
+    if (kind, value) in exact:
+        return True
+    if kind in HOST_TYPES | SUFFIX_TYPES:
+        labels = value.split(".")
+        if any(".".join(labels[i:]) in suffixes for i in range(len(labels))):
+            return True
+        if any(k in value for k in keywords):
+            return True
+    return False
+
+
+def sync_merged(root, rel, spec):
+    exact, suffixes, keywords = set(), set(), set()
+    for other in spec["exclude"]:
+        path = root / other
+        if not path.exists():
+            continue
+        for kind, value, _ in rule_lines(path.read_text(encoding="utf-8")):
+            exact.add((kind, value))
+            if kind in SUFFIX_TYPES:
+                suffixes.add(value)
+            elif kind in KEYWORD_TYPES:
+                keywords.add(value)
+    kept, total, excluded = [], 0, 0
+    for url in spec["urls"]:
+        req = urllib.request.Request(url, headers={"User-Agent": "qx-rules-sync"})
+        text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
+        for kind, value, line in rule_lines(strip_upstream_header(text)):
+            total += 1
+            if covered_by(kind, value, exact, suffixes, keywords):
+                excluded += 1
+                continue
+            parts = [p.strip() for p in line.split(",")]
+            parts[0] = parts[0].lower()
+            if len(parts) >= 3:
+                parts[2] = spec["policy"]
+            else:
+                parts.append(spec["policy"])
+            kept.append(", ".join(parts[:3] + parts[3:]))
+    cleaned, before, after, converted, dropped_and = dedupe("\n".join(kept) + "\n")
+    cleaned = add_header(rel, cleaned, after)
+    target = root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(cleaned, encoding="utf-8")
+    print(f"{rel}: sources {total}, already covered {excluded}, "
+          f"merged dedupe {before} -> {after} new rules")
+
+
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     for rel, url in SOURCES.items():
@@ -290,6 +373,10 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(cleaned, encoding="utf-8")
         print(f"{rel}: {before} -> {after} (removed {before - after}, AND converted {converted}, AND dropped {dropped_and})")
+    # Merged files exclude rules already in other files, so they run
+    # after those files have been refreshed above.
+    for rel, spec in MERGED_SOURCES.items():
+        sync_merged(root, rel, spec)
     for rel, url in REWRITES.items():
         req = urllib.request.Request(url, headers={"User-Agent": "Quantumult%20X/1.10.0"})
         try:
