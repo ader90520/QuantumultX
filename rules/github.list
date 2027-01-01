@@ -1,10 +1,10 @@
 # NAME: GitHub
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-12 02:06:19
-# HOST-KEYWORD: 1
-# HOST-SUFFIX: 30
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
 # TOTAL: 31
+
 HOST-SUFFIX,atom.io,GitHub
 HOST-SUFFIX,dependabot.com,GitHub
 HOST-SUFFIX,ghcr.io,GitHub

@@ -1,3 +1,10 @@
+# NAME: GeoIP_CN
+# AUTHOR: 奶思
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 1
+
 # QX加到分流中，Loon、Surge加到规则中
 # https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list
 # GeoIP China

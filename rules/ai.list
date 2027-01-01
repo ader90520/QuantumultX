@@ -1,11 +1,11 @@
-#!name=AI分流合集
+# NAME: AI分流合集
+# AUTHOR: lodepuly, 奶思
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 124
+
 #!desc=仅收录国内直连不可用、需走代理节点的 AI 服务
-#!author=lodepuly, fmz200
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/NaiSi_01.png
-#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/AI.list
-#!tg-channel=https://t.me/inaisi
-#!date=2026-11-28 02:10:00
 #############################################
 # 收录标准：国内直连无法正常使用（GFW / 官方不支持大陆）才进本列表。
 # 已排除可直连产品：Trae、Manus、Cursor、JetBrains AI、Windsurf/Codeium/Devin、

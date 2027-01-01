@@ -1,14 +1,10 @@
 # NAME: Google
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2026-05-12 02:38:11
-# HOST: 14
-# HOST-KEYWORD: 5
-# HOST-SUFFIX: 684
-# IP-CIDR: 4
-# IP6-CIDR: 1
-# USER-AGENT: 3
-# TOTAL: 711
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 698
+
 HOST,voice.telephony.goog,Google
 HOST-SUFFIX,0emm.com,Google
 HOST-SUFFIX,1e100.net,Google

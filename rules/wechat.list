@@ -1,12 +1,11 @@
-# NAME: WeChat
+# NAME: 微信直连
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:18:25
-# HOST: 18
-# HOST-SUFFIX: 22
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 33
+
 # IP-ASN: 1
-# USER-AGENT: 2
-# TOTAL: 43
 HOST,apd-pcdnwxlogin.teg.tencent-cloud.net,WeChat
 HOST,btrace.qq.com,WeChat
 HOST,dldir1.qq.com,WeChat

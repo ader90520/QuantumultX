@@ -1,15 +1,11 @@
-# NAME: Apple
+# NAME: 苹果服务
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2026-10-28 05:41:06
-# HOST: 272
-# HOST-KEYWORD: 7
-# HOST-SUFFIX: 1550
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 1617
+
 # HOST-WILDCARD: 15
-# IP-CIDR: 10
-# IP6-CIDR: 3
-# USER-AGENT: 23
-# TOTAL: 1880
 HOST,apple-events.akamaized.net,Apple
 HOST,appleworldwidedeveloper.hb-api.omtrdc.net,Apple
 HOST,appleworldwidedeveloper.sc.omtrdc.net,Apple

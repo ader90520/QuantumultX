@@ -1,9 +1,9 @@
-#Title: AWAvenue Ads Rule
-#--------------------------------------
-#Total lines: 1042
-#Version: 1.8.0-release
-#Update time: 2026-12-30 22:03:39 UTC+8
-#Update content: 细分拦截极光广告sdk域名
+# NAME: 秋风广告拦截
+# AUTHOR: 秋风
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 1002
 
 #Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE

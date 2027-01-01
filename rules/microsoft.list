@@ -1,13 +1,11 @@
-# NAME: Microsoft
+# NAME: 微软
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-12-08 02:06:20
-# HOST: 41
-# HOST-KEYWORD: 4
-# HOST-SUFFIX: 663
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 672
+
 # HOST-WILDCARD: 1
-# USER-AGENT: 3
-# TOTAL: 712
 HOST,vsmarketplacebadge.apphb.com,Microsoft
 HOST-SUFFIX,1drv.ms,Microsoft
 HOST-SUFFIX,21vbc.com,Microsoft

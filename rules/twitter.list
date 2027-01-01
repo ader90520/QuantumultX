@@ -1,11 +1,11 @@
-#!name=Twitter
+# NAME: Twitter
+# AUTHOR: 奶思
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 26
+
 #!desc=分流选择支持的地区
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/NaiSi_01.png
-#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/Twitter.list
-#!tg-channel=https://t.me/inaisi
-#!date=2025-06-06 09:16:55
 #############################################
 
 DOMAIN-SUFFIX,ads-twitter.com

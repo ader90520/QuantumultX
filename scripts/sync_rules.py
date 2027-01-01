@@ -7,11 +7,16 @@ Categories stay in separate files. Dedupe rules:
 - Clash AND combination rules are converted to host-keyword using their
   DOMAIN-KEYWORD part (specific enough on its own); AND rules without a
   keyword are dropped and counted
-- comment/header lines from upstream are preserved
+- comment lines from upstream are preserved, except upstream metadata
+  headers (NAME/AUTHOR/REPO/UPDATED/TOTAL and equivalents), which are
+  replaced by a uniform header the Quantumult X resource-parser panel
+  reads: NAME / AUTHOR / REPO / UPDATED / TOTAL
 """
+import datetime
 import pathlib
 import re
 import urllib.request
+import zoneinfo
 
 SOURCES = {
     "rules/adblock.list": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/filter/filter.list",
@@ -46,6 +51,103 @@ POLICY_OVERRIDES = {
     "rules/ai-plus.list": "人工智能",
     "rules/muse.list": "人工智能",
 }
+
+# Display names for the uniform header, matching the Quantumult X tags,
+# and the upstream author of each list.
+NAMES = {
+    "rules/adblock.list": "广告拦截合集",
+    "rules/ai.list": "AI分流合集",
+    "rules/douyin.list": "抖音IP",
+    "rules/panvod.list": "PanVod",
+    "rules/resourcesite.list": "ResourceSite",
+    "rules/wechat.list": "微信直连",
+    "rules/microsoft.list": "微软",
+    "rules/qiufeng.list": "秋风广告拦截",
+    "rules/block-apple-update.list": "苹果屏蔽系统更新",
+    "rules/redbook.list": "小红书IP",
+    "rules/kuaishou.list": "快手IP",
+    "rules/tiktok.list": "TikTok",
+    "rules/telegram.list": "Telegram",
+    "rules/apple.list": "苹果服务",
+    "rules/twitter.list": "Twitter",
+    "rules/google.list": "Google",
+    "rules/spotify.list": "Spotify",
+    "rules/github.list": "GitHub",
+    "rules/talkatone.list": "Talkatone",
+    "rules/geoip-cn.list": "GeoIP_CN",
+    "rules/filter-fix.list": "分流修正",
+    "rules/ai-plus.list": "AI分流增强",
+    "rules/muse.list": "Muse分流",
+}
+
+AUTHORS = {
+    "rules/adblock.list": "奶思",
+    "rules/ai.list": "lodepuly, 奶思",
+    "rules/douyin.list": "奶思",
+    "rules/panvod.list": "eulac-dev",
+    "rules/resourcesite.list": "eulac-dev",
+    "rules/wechat.list": "blackmatrix7",
+    "rules/microsoft.list": "blackmatrix7",
+    "rules/qiufeng.list": "秋风",
+    "rules/block-apple-update.list": "奶思",
+    "rules/redbook.list": "奶思",
+    "rules/kuaishou.list": "奶思",
+    "rules/tiktok.list": "blackmatrix7",
+    "rules/telegram.list": "blackmatrix7",
+    "rules/apple.list": "blackmatrix7",
+    "rules/twitter.list": "奶思",
+    "rules/google.list": "blackmatrix7",
+    "rules/spotify.list": "blackmatrix7",
+    "rules/github.list": "blackmatrix7",
+    "rules/talkatone.list": "奶思",
+    "rules/geoip-cn.list": "奶思",
+    "rules/filter-fix.list": "奶思",
+    "rules/ai-plus.list": "eulac-dev",
+    "rules/muse.list": "eulac-dev",
+}
+
+# Upstream metadata header lines, in the formats the sources use.
+# Stripped only from the leading comment block, before the first rule,
+# so section comments inside the file are kept.
+UPSTREAM_HEADER_RE = re.compile(
+    r"^#\s*(NAME|AUTHOR|REPO|UPDATED|TOTAL|HOST|HOST-SUFFIX|HOST-KEYWORD|"
+    r"IP-CIDR|IP6-CIDR|USER-AGENT|URL-REGEX|GEOIP|FINAL|PROCESS-NAME|"
+    r"Title|Total lines|Version|Update time|Update content)\s*:",
+    re.IGNORECASE,
+)
+UPSTREAM_BANG_RE = re.compile(r"^#!(name|author|homepage|raw-url|icon|date|support|tg-channel|tg-group)[=:：]", re.IGNORECASE)
+UPSTREAM_SEP_RE = re.compile(r"^#-{5,}$")
+
+
+def strip_upstream_header(text):
+    out = []
+    in_header = True
+    for line in text.splitlines():
+        s = line.strip()
+        if in_header:
+            if s and not s.startswith(("#", ";", "//")):
+                in_header = False
+            elif UPSTREAM_HEADER_RE.match(s) or UPSTREAM_BANG_RE.match(s) or UPSTREAM_SEP_RE.match(s):
+                continue
+        out.append(line)
+    # Drop blank lines left at the top by the removed header.
+    while out and not out[0].strip():
+        out.pop(0)
+    return "\n".join(out) + "\n"
+
+
+def add_header(rel, text, total):
+    now = datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Shanghai"))
+    header = (
+        f"# NAME: {NAMES.get(rel, rel)}\n"
+        f"# AUTHOR: {AUTHORS.get(rel, 'unknown')}\n"
+        "# MAINTAINER: ader90520\n"
+        "# REPO: https://github.com/ader90520/QuantumultX\n"
+        f"# UPDATED: {now:%Y-%m-%d %H:%M}\n"
+        f"# TOTAL: {total}\n"
+        "\n"
+    )
+    return header + text
 
 
 def apply_policy_override(text, policy):
@@ -152,7 +254,8 @@ def main():
         text = urllib.request.urlopen(req, timeout=60).read().decode(errors="ignore")
         if rel in POLICY_OVERRIDES:
             text = apply_policy_override(text, POLICY_OVERRIDES[rel])
-        cleaned, before, after, converted, dropped_and = dedupe(text)
+        cleaned, before, after, converted, dropped_and = dedupe(strip_upstream_header(text))
+        cleaned = add_header(rel, cleaned, after)
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(cleaned, encoding="utf-8")

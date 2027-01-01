@@ -1,12 +1,10 @@
 # NAME: TikTok
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2026-10-16 04:51:01
-# HOST: 4
-# HOST-KEYWORD: 2
-# HOST-SUFFIX: 28
-# USER-AGENT: 1
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
 # TOTAL: 35
+
 HOST,lf16-effectcdn.byteeffecttos-g.com,TikTok
 HOST,lf16-pkgcdn.pitaya-clientai.com,TikTok
 HOST,p16-tiktokcdn-com.akamaized.net,TikTok

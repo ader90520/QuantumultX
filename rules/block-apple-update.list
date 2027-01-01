@@ -1,11 +1,11 @@
-#!name=苹果系统更新
+# NAME: 苹果屏蔽系统更新
+# AUTHOR: 奶思
+# MAINTAINER: ader90520
+# REPO: https://github.com/ader90520/QuantumultX
+# UPDATED: 2027-01-01 08:42
+# TOTAL: 9
+
 #!desc=如果屏蔽苹果系统更新策略选择reject
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/NaiSi_01.png
-#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/filter/blockAppleUpdate.list
-#!tg-channel=https://t.me/inaisi
-#!date=2024-06-22 12:50:00
 #############################################
 
 host, xp.apple.com, reject
