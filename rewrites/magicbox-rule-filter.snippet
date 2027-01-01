@@ -3,9 +3,12 @@
 #!icon=https://magicrule.pages.dev/apple-touch-icon.png
 #!author=MagicRule
 #!homepage=https://magicrule.pages.dev/
+#!arg switch enable = true
+#!arg title enable = 启用MagicRule规则筛选
+#!arg info enable = 关闭后本重写不生效
 
 [rewrite_local]
-^https:\/\/magic\.rule\/[^\/?]+(?:\?|$) url script-echo-response https://magicrule.pages.dev/modules/quantumultx-rule-filter/quantumultx-rule-filter.js
+{{{enable}}}^https:\/\/magic\.rule\/[^\/?]+(?:\?|$) url script-echo-response https://magicrule.pages.dev/modules/quantumultx-rule-filter/quantumultx-rule-filter.js
 
 [mitm]
 hostname = %APPEND% magic.rule

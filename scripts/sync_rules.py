@@ -258,6 +258,42 @@ REWRITES = {
     "rewrites/adblock-rewrite.snippet": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet",
 }
 
+# Mirrored rewrites that get an injected enable switch. The adblock
+# rewrite already declares its own per-app #!arg switches upstream,
+# so it is mirrored untouched.
+REWRITE_SWITCHES = {
+    "rewrites/magicbox-rule-filter.snippet": "启用MagicRule规则筛选",
+}
+
+
+def add_rewrite_switch(text, title):
+    if "#!arg switch enable" in text:
+        return text
+    lines = text.splitlines()
+    # Insert the arg declaration after the leading #! header block.
+    idx = 0
+    while idx < len(lines) and lines[idx].startswith("#!"):
+        idx += 1
+    arg = [
+        "#!arg switch enable = true",
+        f"#!arg title enable = {title}",
+        "#!arg info enable = 关闭后本重写不生效",
+    ]
+    lines = lines[:idx] + arg + lines[idx:]
+    # Prefix rule lines inside [rewrite_local] only; the [mitm]
+    # hostname line stays as is (a stray hostname is harmless when
+    # the switch is off, and prefixing it risks parse problems).
+    out, in_rewrite = [], False
+    for line in lines:
+        s = line.strip()
+        if s.startswith("[") and s.endswith("]"):
+            in_rewrite = s.lower() == "[rewrite_local]"
+        elif in_rewrite and s and not s.startswith(("#", ";", "//")):
+            line = "{{{enable}}}" + line.lstrip()
+        out.append(line)
+    return "\n".join(out).rstrip() + "\n"
+
+
 # echo-response body files must live in the local Data directory; a URL
 # reference never works. Lines pointing at a reject template file are
 # equivalent to the built-in reject rewrite of the same name.
@@ -456,6 +492,8 @@ def main():
             print(f"{rel}: fetch failed ({e}), keeping existing copy")
             continue
         text, converted, unmapped = fix_echo_response(text)
+        if rel in REWRITE_SWITCHES:
+            text = add_rewrite_switch(text, REWRITE_SWITCHES[rel])
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
