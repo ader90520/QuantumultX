@@ -255,12 +255,17 @@ def apply_policy_override(text, policy):
 # Quantumult X User-Agent, otherwise it returns 403.
 REWRITES = {
     "rewrites/magicbox-rule-filter.snippet": "https://magicrule.pages.dev/modules/quantumultx-rule-filter/quantumultx-rule-filter.snippet",
-    "rewrites/adblock-rewrite.snippet": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet",
+    # Loon plugin edition: carries [Argument] per-app switches that
+    # the resource parser converts for Quantumult X. The Quantumult X
+    # snippet edition has no switches, so it is no longer mirrored
+    # (the old rewrites/adblock-rewrite.snippet stays in the repo as
+    # a fallback copy and is not updated).
+    "rewrites/adblock-rewrite.plugin": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin",
 }
 
 # Mirrored rewrites that get an injected enable switch. The adblock
-# rewrite already declares its own per-app #!arg switches upstream,
-# so it is mirrored untouched.
+# plugin already declares its own per-app switches upstream in its
+# [Argument] section, so it is mirrored untouched.
 REWRITE_SWITCHES = {
     "rewrites/magicbox-rule-filter.snippet": "启用MagicRule规则筛选",
 }
@@ -491,7 +496,12 @@ def main():
         except Exception as e:
             print(f"{rel}: fetch failed ({e}), keeping existing copy")
             continue
-        text, converted, unmapped = fix_echo_response(text)
+        # The echo-response fix is for Quantumult X snippets only;
+        # Loon plugins are mirrored verbatim.
+        if rel.endswith(".snippet"):
+            text, converted, unmapped = fix_echo_response(text)
+        else:
+            converted = unmapped = 0
         if rel in REWRITE_SWITCHES:
             text = add_rewrite_switch(text, REWRITE_SWITCHES[rel])
         target = root / rel
